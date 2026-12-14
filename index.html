@@ -150,9 +150,10 @@ body.is-night.cloudy .moon{opacity:.3}
 .setup-msg.err{color:#fca5a5}
 .recent{margin-top:16px;text-align:left}
 .recent-label{margin:0 4px;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--txt3)}
-.mini-bar{position:fixed;left:0;right:0;top:0;z-index:110;padding:calc(var(--sat) + 4px) max(16px,var(--sar)) 8px max(16px,var(--sal));background:linear-gradient(180deg,rgba(7,10,17,.94),rgba(7,10,17,.8));-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.08);transform:translateY(-100%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s linear .45s}
-.mini-bar.show{transform:none;visibility:visible;transition:transform .45s var(--ease),visibility 0s}
-.mini-in{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:640px;height:38px;margin:0 auto;border:none;background:none;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.mini-bar{position:fixed;left:0;right:0;top:max(calc(var(--sat) + 8px),60px);z-index:110;display:flex;justify-content:center;padding:0 max(16px,var(--sar)) 0 max(16px,var(--sal));pointer-events:none;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .3s ease,transform .45s var(--ease),visibility 0s linear .45s}
+.mini-bar.show{opacity:1;visibility:visible;transform:none;transition:opacity .3s ease,transform .45s var(--ease),visibility 0s}
+.mini-in{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;max-width:100%;height:46px;padding:0 18px 0 9px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(18,24,36,.94);box-shadow:0 10px 28px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);color:#fff;font-size:16px;font-weight:700;cursor:pointer;transition:transform .15s ease}
+.mini-in:active{transform:scale(.96)}
 .mini-ico{width:30px;height:30px;flex-shrink:0}
 #miniName{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #miniTemp{font-weight:600;color:var(--txt2);font-variant-numeric:tabular-nums}
@@ -483,7 +484,7 @@ body.is-loading main{opacity:.75}
 .gl-play{position:absolute;z-index:6;left:0;right:0;bottom:calc(var(--sab) + 24px);width:max-content;margin:0 auto;display:flex;align-items:center;gap:9px;height:52px;padding:0 24px;border-radius:999px;border:0;background:#0a84ff;color:#fff;font-size:16px;font-weight:700;white-space:nowrap;box-shadow:0 10px 26px rgba(10,132,255,.45);cursor:pointer;animation:fadeUp .5s var(--ease) both;transition:transform .15s ease}
 .gl-play:active{transform:scale(.95)}
 .gl-play .ui{font-size:17px}
-.gl-info{position:absolute;z-index:6;left:max(12px,var(--sal));right:calc(max(12px,var(--sar)) + 58px);top:calc(var(--sat) + 12px);display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;background:rgba(9,13,24,.92);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 26px rgba(0,0,0,.5);animation:fadeUp .4s var(--ease) both}
+.gl-info{position:absolute;z-index:6;left:max(12px,var(--sal));right:calc(max(12px,var(--sar)) + 58px);top:max(calc(var(--sat) + 12px),60px);display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;background:rgba(9,13,24,.92);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 26px rgba(0,0,0,.5);animation:fadeUp .4s var(--ease) both}
 .gi-ico{width:40px;height:40px;flex-shrink:0}
 .gi-t{min-width:0;display:flex;flex-direction:column}
 .gi-t b{font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -515,7 +516,7 @@ body.is-loading main{opacity:.75}
 .rt-leafwrap.full .tm-attr{bottom:var(--sab)}
 .rt-full{position:absolute;z-index:1000;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(9,13,24,.85);color:#fff;font-size:17px;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4);transition:transform .15s ease}
 .rt-full:active{transform:scale(.9)}
-.rt-leafwrap.full .rt-full{top:calc(var(--sat) + 12px);right:max(12px,var(--sar));width:46px;height:46px;font-size:19px}
+.rt-leafwrap.full .rt-full{top:max(calc(var(--sat) + 12px),60px);right:max(12px,var(--sar));width:46px;height:46px;font-size:19px}
 body.map-full{overflow:hidden}
 .rt-mk{position:absolute;left:0;top:0;transform:translate(-50%,calc(-100% - 9px));display:inline-flex;align-items:center;gap:3px;height:28px;padding:0 8px 0 3px;border-radius:999px;background:rgba(9,13,24,.92);border:1.5px solid var(--c);color:#fff;font-size:12.5px;font-weight:800;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.5);font-variant-numeric:tabular-nums;animation:fadeIn .5s ease both}
 .rt-mk .wx{width:22px;height:22px}
@@ -2085,7 +2086,7 @@ if(histRes) renderHistCompare();
 function updateMini(){
 const bar = $('miniBar'); if(!bar) return;
 const r = $('hero').getBoundingClientRect();
-const show = page==='weather' && !!lastData && !$('content').hidden && !document.body.classList.contains('setup-open') && r.bottom < 70;
+const show = page==='weather' && !!lastData && !$('content').hidden && !document.body.classList.contains('setup-open') && r.bottom < 120;
 bar.classList.toggle('show', show);
 }
 function updateFoot(){
@@ -2837,7 +2838,7 @@ return `<div class="tl-row${i===last ? ' end' : ''}" id="rtRow${i}" style="--i:$
 const days = (depMs - Date.now())/864e5;
 const sure = days < 2 ? 'hoch' : days < 5 ? 'mittel' : 'gering';
 const A = R.from, B = R.to;
-$('rtNote').innerHTML = `Fahrzeit ohne Verkehr und Pausen · Wetter alle ${R.iv||15} min · Vorhersage-Sicherheit: <b>${sure}</b><br><a href="https://maps.apple.com/?saddr=${(+A.lat).toFixed(5)},${(+A.lon).toFixed(5)}&daddr=${(+B.lat).toFixed(5)},${(+B.lon).toFixed(5)}&dirflg=d" target="_blank" rel="noopener noreferrer">In Apple Karten öffnen</a> · Strecke: OpenStreetMap · Karte: OpenFreeMap, OpenMapTiles · Wetter: Open-Meteo · Orte: Photon · v8`;
+$('rtNote').innerHTML = `Fahrzeit ohne Verkehr und Pausen · Wetter alle ${R.iv||15} min · Vorhersage-Sicherheit: <b>${sure}</b><br><a href="https://maps.apple.com/?saddr=${(+A.lat).toFixed(5)},${(+A.lon).toFixed(5)}&daddr=${(+B.lat).toFixed(5)},${(+B.lon).toFixed(5)}&dirflg=d" target="_blank" rel="noopener noreferrer">In Apple Karten öffnen</a> · Strecke: OpenStreetMap · Karte: OpenFreeMap, OpenMapTiles · Wetter: Open-Meteo · Orte: Photon · v9`;
 const res = $('rtResult');
 res.hidden = false;
 res.classList.remove('page-in'); void res.offsetWidth; res.classList.add('page-in');
