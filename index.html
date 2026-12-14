@@ -150,13 +150,6 @@ body.is-night.cloudy .moon{opacity:.3}
 .setup-msg.err{color:#fca5a5}
 .recent{margin-top:16px;text-align:left}
 .recent-label{margin:0 4px;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--txt3)}
-.mini-bar{position:fixed;left:0;right:0;top:max(calc(var(--sat) + 20px),74px);z-index:110;display:flex;justify-content:center;padding:0 max(16px,var(--sar)) 0 max(16px,var(--sal));pointer-events:none;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .3s ease,transform .45s var(--ease),visibility 0s linear .45s}
-.mini-bar.show{opacity:1;visibility:visible;transform:none;transition:opacity .3s ease,transform .45s var(--ease),visibility 0s}
-.mini-in{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;max-width:100%;height:46px;padding:0 18px 0 9px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(18,24,36,.94);box-shadow:0 10px 28px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);color:#fff;font-size:16px;font-weight:700;cursor:pointer;transition:transform .15s ease}
-.mini-in:active{transform:scale(.96)}
-.mini-ico{width:30px;height:30px;flex-shrink:0}
-#miniName{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#miniTemp{font-weight:600;color:var(--txt2);font-variant-numeric:tabular-nums}
 .wrap{width:100%;max-width:640px;margin:0 auto}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
 .place-btn{display:inline-flex;align-items:center;gap:8px;min-width:0;height:44px;padding:0 14px 0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(22,28,40,.82);color:#fff;font-size:16px;font-weight:700;cursor:pointer;transition:transform .2s var(--ease),background .2s ease}
@@ -300,13 +293,14 @@ body.is-loading main{opacity:.75}
 .sk-lbl{font-size:10.5px;font-weight:600;fill:rgba(248,250,252,.5);font-family:inherit}
 .sk-dir{font-size:12px;font-weight:700;fill:rgba(248,250,252,.75);font-family:inherit}
 .sky-st{animation:fadeIn .8s ease both}
-.sky-pos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
-.sky-it{display:flex;align-items:center;gap:10px;min-width:0;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.06)}
+.sky-pos{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.sky-it{display:flex;align-items:center;gap:10px;min-width:0;min-height:48px;padding:6px 14px 6px 10px;border-radius:14px;background:rgba(255,255,255,.06)}
+.sky-it>b{font-size:15px;font-weight:700}
 .sky-ic{width:28px;height:28px;flex-shrink:0}
 .sky-ic svg{display:block;width:100%;height:100%}
-.sky-tx{min-width:0;display:flex;flex-direction:column;line-height:1.25}
-.sky-tx b{font-size:14.5px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sky-tx small{font-size:12.5px;color:var(--txt2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sky-tx{margin-left:auto;min-width:0;display:flex;flex-direction:column;align-items:flex-end;line-height:1.25;text-align:right}
+.sky-tx b{font-size:14.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sky-tx small{font-size:12.5px;color:var(--txt2);white-space:nowrap}
 .sd-sun{transform-box:fill-box;transform-origin:center;animation:sunPulse 4s ease-in-out infinite}
 .sun-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;font-size:14px;color:var(--txt2)}
 .sun-row>span{display:inline-flex;align-items:center;gap:6px}
@@ -588,7 +582,6 @@ body.map-full{overflow:hidden}
 <canvas id="weatherFx" aria-hidden="true"></canvas>
 <div id="flash"></div>
 <div id="pullIndicator" aria-hidden="true"><span class="pull-ico"><span class="pi-down" data-ui="down"></span><span class="pi-ref" data-ui="refresh"></span></span><span id="pullTxt">Ziehen zum Aktualisieren</span></div>
-<div id="miniBar" class="mini-bar"><button id="miniBtn" class="mini-in" type="button" aria-label="Nach oben"><span class="mini-ico" id="miniIco" aria-hidden="true"></span><span id="miniName">–</span><b id="miniTemp">--°</b></button></div>
 <div id="setup" class="setup" role="dialog" aria-modal="true" aria-labelledby="setupTitle" hidden>
 <button id="setupClose" class="icon-btn setup-close" type="button" aria-label="Schließen"><span data-ui="x"></span></button>
 <div class="setup-box">
@@ -712,7 +705,7 @@ body.map-full{overflow:hidden}
 <div class="w-label"><span data-ui="sunrise"></span>Sonne und Mond</div>
 <div class="w-sub" id="sunSub">–</div>
 <svg class="sun-dial wx-anim" viewBox="0 0 300 232" aria-hidden="true"><g id="skyStatic" class="sky-st" /><g id="skyPaths" class="sky-st" /><g id="skyMoon" /><g id="skySun" /></svg>
-<div class="sky-pos"><div class="sky-it"><span class="sky-ic" id="skySunIc"></span><span class="sky-tx"><b id="skySunAlt">–</b><small id="skySunDir">Sonne</small></span></div><div class="sky-it"><span class="sky-ic" id="skyMoonIc"></span><span class="sky-tx"><b id="skyMoonAlt">–</b><small id="skyMoonDir">Mond</small></span></div></div>
+<div class="sky-pos"><div class="sky-it"><span class="sky-ic" id="skySunIc"></span><b>Sonne</b><span class="sky-tx"><b id="skySunAlt">–</b><small id="skySunDir"></small></span></div><div class="sky-it"><span class="sky-ic" id="skyMoonIc"></span><b>Mond</b><span class="sky-tx"><b id="skyMoonAlt">–</b><small id="skyMoonDir"></small></span></div></div>
 <div class="sun-row">
 <span><span data-ui="sunrise"></span><b id="sunriseVal">--:--</b></span>
 <span class="daylen" id="daylen">–</span>
@@ -1313,7 +1306,6 @@ $('cityInput').value = ''; syncClear(); clearSug(); setMsg('');
 $('locBtn').disabled = false;
 $('locTxt').textContent = place && place.gps ? 'Aktueller Standort · aktiv' : 'Aktueller Standort';
 renderRecent();
-updateMini();
 void s.offsetWidth;
 s.classList.add('show');
 if(!setupFirst) setTimeout(()=>{ try{ $('cityInput').focus(); }catch(e){} }, 120);
@@ -1325,7 +1317,6 @@ document.body.classList.remove('setup-open');
 try{ $('cityInput').blur(); }catch(e){}
 clearTimeout(s._t);
 s._t = setTimeout(()=>{ if(!s.classList.contains('show')) s.hidden = true; }, 420);
-updateMini();
 }
 function choosePlace(p, silent){
 place = {lat:+p.lat, lon:+p.lon, name:String(p.name||'Mein Standort'), sub:String(p.sub||''), gps:!!p.gps};
@@ -1993,11 +1984,12 @@ function skyStatic(sunAltDeg){
   if(sunAltDeg <= -6) [[-50,-62,3,0],[40,-70,2.4,-1.1],[8,-30,2.8,-.6],[-22,-78,2,-1.7],[62,-26,2.2,-2.2],[-66,-22,2,-.3]].forEach(s=>{ h += wxStar(cx + s[0], cy + s[1], s[2], s[3]); });
   [30, 60].forEach(a=>{
     const y = cy - r*Math.sin(a*RAD), hw = r*Math.cos(a*RAD);
-    h += `<line x1="${f(cx - hw)}" y1="${f(y)}" x2="${f(cx + hw)}" y2="${f(y)}" stroke="rgba(255,255,255,.12)" stroke-dasharray="2 5"/><text class="sk-lbl" x="${f(cx - hw + 8)}" y="${f(y - 4)}">${a}°</text>`;
+    h += `<line x1="${f(cx - hw)}" y1="${f(y)}" x2="${f(cx + hw)}" y2="${f(y)}" stroke="rgba(255,255,255,.12)" stroke-dasharray="2 5"/>`;
   });
-  h += `</g><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.18)"/>`;
+  h += `</g>`;
+  [30, 60].forEach(a=>{ const y = cy - r*Math.sin(a*RAD), hw = r*Math.cos(a*RAD); h += `<text class="sk-lbl" x="${f(cx - hw - 5)}" y="${f(y + 3.5)}" text-anchor="end">${a}°</text>`; });
+  h += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.18)"/>`;
   h += `<line x1="${cx - r - 12}" y1="${cy}" x2="${cx + r + 12}" y2="${cy}" stroke="rgba(255,255,255,.45)" stroke-width="1.4"/>`;
-  h += `<text class="sk-lbl" x="${cx + r - 8}" y="${cy - 6}" text-anchor="end">Horizont</text>`;
   h += `<text class="sk-dir" x="${cx - r - 18}" y="${cy + 4}" text-anchor="end">Osten</text><text class="sk-dir" x="${cx + r + 18}" y="${cy + 4}">Westen</text>`;
   h += `<text class="sk-lbl" x="${cx}" y="${cy + r + 20}" text-anchor="middle">Blick nach Süden</text>`;
   return h;
@@ -2016,8 +2008,8 @@ function drawSky(anim){
     `<path d="${ps.up}" fill="none" stroke="rgba(251,191,36,.85)" stroke-width="2.2" stroke-dasharray="2 5" stroke-linecap="round"/>`;
   $('skySunIc').innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="url(#gHalo)"/><circle cx="12" cy="12" r="6.5" fill="url(#gSun)"/></svg>';
   $('skyMoonIc').innerHTML = `<svg viewBox="0 0 24 24">${moonPhaseSvg(mi.p, mi.illum)}</svg>`;
-  $('skySunAlt').textContent = skyAltTxt(sp); $('skySunDir').textContent = skyDir(sp);
-  $('skyMoonAlt').textContent = skyAltTxt(mp); $('skyMoonDir').textContent = skyDir(mp);
+  $('skySunAlt').textContent = skyAltTxt(sp); $('skySunDir').textContent = 'Richtung ' + skyDir(sp);
+  $('skyMoonAlt').textContent = skyAltTxt(mp); $('skyMoonDir').textContent = 'Richtung ' + skyDir(mp);
   const seq = ++skySeq;
   if(!anim || RM){ $('skySun').innerHTML = skyMarkSun(sp); $('skyMoon').innerHTML = skyMarkMoon(mp, mi); return; }
   /* Einflug: Sonne und Mond laufen die letzten 3 Stunden ihrer Bahn nach */
@@ -2170,19 +2162,9 @@ renderActiveChart(false);
 W = computeWidgets(cur, data, lastStart);
 if(isNew) watchReveals(true);
 else document.querySelectorAll('.widget[data-w]').forEach(el=>{ if(el.classList.contains('in')) applyWidget(el.getAttribute('data-w')); });
-$('miniIco').innerHTML = wxSvg(cur.weather_code, cur.is_day);
-$('miniName').textContent = place.name;
-$('miniTemp').textContent = tStr(cur.temperature_2m)+'°';
-updateMini();
 updateFoot();
 updateStatus();
 if(histRes) renderHistCompare();
-}
-function updateMini(){
-const bar = $('miniBar'); if(!bar) return;
-const r = $('hero').getBoundingClientRect();
-const show = page==='weather' && !!lastData && !$('content').hidden && !document.body.classList.contains('setup-open') && r.bottom < 120;
-bar.classList.toggle('show', show);
 }
 function updateFoot(){
 if(!lastUpdate) return;
@@ -2237,7 +2219,6 @@ if(name==='weather'){ renderActiveChart(false); updateHourFade(); }
 else if(name==='route'){ initRoute(); if(rtMapMode) setTimeout(()=>{ if(page==='route') rtMapRefresh(false); }, 80); }
 else if(name==='map') ensureMap();
 else ensureHist();
-updateMini();
 }
 document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click', ()=>{
 const name = b.dataset.page;
@@ -2933,7 +2914,7 @@ return `<div class="tl-row${i===last ? ' end' : ''}" id="rtRow${i}" style="--i:$
 const days = (depMs - Date.now())/864e5;
 const sure = days < 2 ? 'hoch' : days < 5 ? 'mittel' : 'gering';
 const A = R.from, B = R.to;
-$('rtNote').innerHTML = `Fahrzeit ohne Verkehr und Pausen · Wetter alle ${R.iv||15} min · Vorhersage-Sicherheit: <b>${sure}</b><br><a href="https://maps.apple.com/?saddr=${(+A.lat).toFixed(5)},${(+A.lon).toFixed(5)}&daddr=${(+B.lat).toFixed(5)},${(+B.lon).toFixed(5)}&dirflg=d" target="_blank" rel="noopener noreferrer">In Apple Karten öffnen</a> · Strecke: OpenStreetMap · Karte: OpenFreeMap, OpenMapTiles · Wetter: Open-Meteo · Orte: Photon · v11`;
+$('rtNote').innerHTML = `Fahrzeit ohne Verkehr und Pausen · Wetter alle ${R.iv||15} min · Vorhersage-Sicherheit: <b>${sure}</b><br><a href="https://maps.apple.com/?saddr=${(+A.lat).toFixed(5)},${(+A.lon).toFixed(5)}&daddr=${(+B.lat).toFixed(5)},${(+B.lon).toFixed(5)}&dirflg=d" target="_blank" rel="noopener noreferrer">In Apple Karten öffnen</a> · Strecke: OpenStreetMap · Karte: OpenFreeMap, OpenMapTiles · Wetter: Open-Meteo · Orte: Photon · v12`;
 const res = $('rtResult');
 res.hidden = false;
 res.classList.remove('page-in'); void res.offsetWidth; res.classList.add('page-in');
@@ -3510,9 +3491,6 @@ else if(page==='route' && rtRes){ if(rtWx) rtWx.ts = 0; computeRoute(); }
 });
 $('errorRetry').addEventListener('click', ()=>{ buzz(); if(!isLoading) loadWeather(); });
 $('hourlyScroll').addEventListener('scroll', updateHourFade, {passive:true});
-let miniRaf = 0;
-window.addEventListener('scroll', ()=>{ if(miniRaf) return; miniRaf = requestAnimationFrame(()=>{ miniRaf = 0; updateMini(); }); }, {passive:true});
-$('miniBtn').addEventListener('click', ()=>{ buzz(); try{ window.scrollTo({top:0, behavior: RM ? 'auto' : 'smooth'}); }catch(e){ window.scrollTo(0,0); } });
 setInterval(()=>{
 if(!document.hidden && place && place.gps) refreshGps();
 if(!document.hidden && place && lastUpdate && !isLoading && Date.now()-lastUpdate>AUTO_MS) loadWeather();
