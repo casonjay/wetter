@@ -232,6 +232,24 @@ body.is-loading main{opacity:.75}
 .tt-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
 .insight{margin-top:6px;font-size:14px;color:var(--txt2);text-align:center;line-height:1.5}
 .insight b{color:#fff}
+.insight .lg{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 16px;margin-top:4px;font-size:12px;color:var(--txt3)}
+.lg span,.wk-leg span{display:inline-flex;align-items:center;gap:6px}
+.lg-b{display:inline-block;width:8px;height:12px;border-radius:3px;background:linear-gradient(180deg,#7dd3fc,#2563eb)}
+.lg-l{display:inline-block;width:16px;height:0;border-top:2px dashed #c4b5fd}
+.lg-s{display:inline-block;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fff8d6,#fcd34d 45%,#f59e0b)}
+.chart-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.cs{min-width:0;padding:9px 11px;border-radius:14px;background:rgba(255,255,255,.06);animation:popIn .5s var(--ease) both;animation-delay:calc(var(--i,0)*50ms)}
+.cs small{display:block;font-size:11.5px;color:var(--txt3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs b{display:block;margin-top:1px;font-size:16.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs span{display:block;margin-top:1px;font-size:12px;color:var(--txt2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chart-stats.swap .cs{animation:popIn .5s var(--ease) both;animation-delay:calc(var(--i,0)*50ms)}
+.wk-chart{display:block;width:100%;height:auto;margin-top:4px;overflow:visible}
+.wk-v{font-size:11.5px;font-weight:700;fill:#bae6fd;font-family:inherit;font-variant-numeric:tabular-nums}
+.wk-v.dim{fill:rgba(248,250,252,.35);font-weight:600}
+.wk-d{font-size:12.5px;font-weight:600;fill:rgba(248,250,252,.6);font-family:inherit}
+.wk-d.now{fill:#fff;font-weight:800}
+.wk-s{font-size:11.5px;font-weight:700;fill:#fcd34d;font-family:inherit;font-variant-numeric:tabular-nums}
+.wk-leg{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 16px;margin-top:2px;font-size:12px;color:var(--txt3)}
 .day{border-bottom:1px solid var(--line)}
 .day:last-child{border-bottom:none}
 .day-head{display:grid;grid-template-columns:52px 32px 46px 30px minmax(30px,1fr) 30px 14px;align-items:center;column-gap:8px;width:100%;min-height:54px;padding:6px 0;background:none;border:none;color:inherit;text-align:left;cursor:pointer;font-size:16px;-webkit-user-select:none;user-select:none;transition:opacity .15s ease}
@@ -529,6 +547,10 @@ body.map-full{overflow:hidden}
 .rt-note{margin:14px 4px 0;font-size:12px;color:var(--txt3);line-height:1.6;text-align:center}
 .rt-note a{color:var(--txt2)}
 @media(max-width:370px){
+.chart-stats{gap:6px}
+.cs{padding:8px 9px}
+.cs b{font-size:15px}
+.wk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .nav-btn{gap:4px;font-size:12px}
 .nav-btn [data-ui]{font-size:14px}
 .tl-row{grid-template-columns:42px 12px minmax(0,1fr) auto;column-gap:8px}
@@ -644,6 +666,13 @@ body.map-full{overflow:hidden}
 </div>
 <div class="chart-wrap" id="mainChart"><div class="chart-svg"></div><div class="chart-tooltip" hidden></div></div>
 <div class="insight" id="chartInsight"></div>
+<div class="chart-stats" id="chartStats"></div>
+</section>
+<section class="card reveal" id="statCard" aria-label="Woche in Zahlen">
+<div class="card-label"><span data-ui="calendar"></span>Woche in Zahlen</div>
+<svg class="wk-chart" id="weekRain" viewBox="0 0 320 150" aria-hidden="true" />
+<div class="wk-leg" id="weekRainLeg"></div>
+<div class="chart-stats wk-grid" id="weekStats"></div>
 </section>
 <div class="widgets">
 <div class="widget reveal" data-w="feel">
@@ -1448,7 +1477,7 @@ const seq = ++loadSeq;
 const p = place;
 setLoading(true); showError('');
 try{
-const url = `https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,dew_point_2m,is_day,precipitation,weather_code,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=temperature_2m,apparent_temperature,dew_point_2m,weather_code,precipitation_probability,precipitation,relative_humidity_2m,visibility,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max,precipitation_sum,wind_speed_10m_max&timezone=auto&forecast_days=7`;
+const url = `https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,dew_point_2m,is_day,precipitation,weather_code,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=temperature_2m,apparent_temperature,dew_point_2m,weather_code,precipitation_probability,precipitation,snowfall,relative_humidity_2m,visibility,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max,precipitation_sum,precipitation_hours,sunshine_duration,wind_speed_10m_max,wind_gusts_10m_max&timezone=auto&forecast_days=7`;
 const data = await fetchJSON(url, 15000);
 if(seq!==loadSeq) return;
 if(!data || !data.current || !data.hourly || !data.daily || !data.hourly.time || !data.daily.time) throw new Error('Unvollständige Daten');
@@ -1504,7 +1533,10 @@ const pA = d.hourly.precipitation_probability;
 const probs = times.map((_,i)=>{ const v = pA ? pA[s+i] : null; return v!=null ? v : (precips[i]>0 ? Math.min(90, Math.round(30+precips[i]*15)) : 0); });
 const night = times.map(t=>!isDayAt(d,t));
 if(n) night[0] = !cur.is_day;
-return {times, n, temps, feels, codes, precips, hum, winds, gusts, dirs, probs, night};
+const snow = get('snowfall');
+const dews = d.hourly.dew_point_2m ? get('dew_point_2m') : null;
+if(dews && n && cur.dew_point_2m!=null) dews[0] = cur.dew_point_2m;
+return {times, n, temps, feels, codes, precips, hum, winds, gusts, dirs, probs, night, snow, dews};
 }
 function buildTip(cur, d, s){
 const code = cur.weather_code;
@@ -1605,6 +1637,7 @@ const probs = d.daily.precipitation_probability_max || [];
 const sums = d.daily.precipitation_sum || [];
 const windM = d.daily.wind_speed_10m_max || [];
 const uvs = d.daily.uv_index_max || [];
+const hrsP = d.daily.precipitation_hours || [], gustM = d.daily.wind_gusts_10m_max || [], sunD = d.daily.sunshine_duration || [];
 const lo = Math.min(...mins), hi = Math.max(...maxs), span = (hi-lo) || 1;
 const nowPos = clamp((cur.temperature_2m-lo)/span*100).toFixed(1);
 $('week').innerHTML = d.daily.time.map((t,i)=>{
@@ -1621,8 +1654,11 @@ const full = date.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month
 const items = [
 ['Regen', p!=null ? Math.round(p)+' %' : '–'],
 ['Menge', sums[i]!=null ? fmtDE(sums[i],1)+' mm' : '–'],
+['Regenzeit', hrsP[i]!=null ? Math.round(hrsP[i])+' h' : '–'],
 ['Wind', windM[i]!=null ? Math.round(windM[i])+' km/h' : '–'],
+['Böen', gustM[i]!=null ? Math.round(gustM[i])+' km/h' : '–'],
 ['UV', uvs[i]!=null ? String(Math.round(uvs[i])) : '–'],
+['Sonne', sunD[i]!=null ? fmtDE(sunD[i]/3600, 1)+' h' : '–'],
 ['Aufgang', (d.daily.sunrise[i]||'').slice(11,16) || '–'],
 ['Untergang', (d.daily.sunset[i]||'').slice(11,16) || '–']
 ].map(x=>`<div class="dm-item"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('');
@@ -1803,89 +1839,204 @@ svgEl.addEventListener('pointerdown', onMove);
 svgEl.addEventListener('pointerleave', hideHover);
 svgEl.addEventListener('pointercancel', hideHover);
 }
-function createBarChart(cfg){
-const wrap = $('mainChart'); if(!wrap) return;
-const box = wrap.querySelector('.chart-svg'), tooltip = wrap.querySelector('.chart-tooltip');
-const W = Math.max(280, wrap.clientWidth||600), wide = W>=520;
-const H = wide?240:210, fs = wide?12:11;
-const L = wide?44:38, R = 10, T = 22, B = 26, cw = W-L-R, ch = H-T-B, n = cfg.times.length;
-if(!n) return;
-const slot = cw/n, barW = Math.max(5, Math.min(18, slot*0.58));
-const yAt = v => T + ch - (Math.max(0, Math.min(100, v))/100)*ch;
-let svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="rainGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs>`;
-svg += nightBands(cfg.night, i=>L+i*slot, j=>L+(j+1)*slot, T, ch);
-[0,25,50,75,100].forEach((val,k)=>{
-const y = yAt(val);
-svg += `<line x1="${L}" y1="${y.toFixed(1)}" x2="${W-R}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,${k===0?.16:.07})"${k===0?'':' stroke-dasharray="2 6"'}/><text x="${L-8}" y="${(y+4).toFixed(1)}" text-anchor="end" font-size="${fs}" fill="rgba(255,255,255,.5)">${val}%</text>`;
-});
-xTicks(cfg.times, n, wide).forEach(tk=>{
-const x = tk.i===0 ? L+(slot-barW)/2 : L+tk.i*slot+slot/2;
-svg += `<text x="${x.toFixed(1)}" y="${H-7}" text-anchor="${tk.i===0?'start':'middle'}" font-size="${fs}" font-weight="${tk.i===0?700:400}" fill="rgba(255,255,255,${tk.i===0?.85:.5})">${tk.txt}</text>`;
-});
-let maxV = -1, maxI = 0; cfg.values.forEach((v,i)=>{ if(v>maxV){ maxV=v; maxI=i; } });
-cfg.values.forEach((v,i)=>{
-const x = L+i*slot+(slot-barW)/2;
-const h = v>0 ? Math.max(4, (Math.min(100,v)/100)*ch) : 3, y = T+ch-h;
-svg += `<rect x="${x.toFixed(1)}" y="${T}" width="${barW.toFixed(1)}" height="${ch}" rx="${(barW/2).toFixed(1)}" fill="rgba(255,255,255,.035)"/>`;
-svg += `<rect class="bar-r" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(barW/2, h/2).toFixed(1)}" fill="${v>0?'url(#rainGrad)':'rgba(255,255,255,.14)'}" fill-opacity="${v>0?(0.45+0.55*Math.min(100,v)/100).toFixed(2):1}" style="animation-delay:${i*22}ms"/>`;
-});
-const y50 = yAt(50);
-svg += `<line x1="${L}" y1="${y50.toFixed(1)}" x2="${W-R}" y2="${y50.toFixed(1)}" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="5 5" opacity=".6"/>`;
-if(maxV>0){
-const bx = L+maxI*slot+slot/2, cy = Math.max((fs+9)/2+1, yAt(maxV)-15);
-svg += pillSvg(bx, cy, `${Math.round(maxV)}%`, '#7dd3fc', fs, L, W-R);
+function rainCat(mm, snow){
+  if(snow > 0) return {k:'s', txt:'Schnee'};
+  if(mm >= 10) return {k:'h', txt:'stark'};
+  if(mm >= 2.5) return {k:'m', txt:'mäßig'};
+  if(mm >= 0.1) return {k:'l', txt:'leicht'};
+  return {k:'0', txt:'trocken'};
 }
-svg += `<g class="hover-group" opacity="0"><rect class="hover-col" y="${T}" height="${ch}" rx="8" fill="rgba(255,255,255,.08)"/></g></svg>`;
-box.innerHTML = svg;
-const svgEl = box.querySelector('svg'), hover = svgEl.querySelector('.hover-group'), col = svgEl.querySelector('.hover-col');
-function hideHover(){ hover.setAttribute('opacity','0'); tooltip.hidden = true; }
-function onMove(e){
-const rect = svgEl.getBoundingClientRect(), mx = (e.clientX-rect.left)*(W/rect.width);
-let idx = Math.floor((mx-L)/slot); idx = Math.max(0, Math.min(n-1, idx));
-hover.setAttribute('opacity','1'); col.setAttribute('x', L+idx*slot); col.setAttribute('width', slot);
-const x = L+idx*slot+slot/2, v = cfg.values[idx];
-tooltip.innerHTML = cfg.tooltip(idx); tooltip.hidden = false;
-placeTooltip(tooltip, x, v>0 ? yAt(v) : T+ch-8, W);
+function createRainChart(cfg){
+  const wrap = $('mainChart'); if(!wrap) return;
+  const box = wrap.querySelector('.chart-svg'), tooltip = wrap.querySelector('.chart-tooltip');
+  const W = Math.max(280, wrap.clientWidth||600), wide = W>=520;
+  const H = wide?240:210, fs = wide?12:11;
+  const L = wide?42:36, R = wide?40:34, T = 22, B = 26, cw = W-L-R, ch = H-T-B, n = cfg.times.length;
+  if(!n) return;
+  const mm = cfg.mm, pr = cfg.probs, sn = cfg.snow;
+  const mMax = Math.max(0, ...mm);
+  const yTop = [2,4,8,12,20,40,60,100,200].find(v=>v >= mMax*1.12) || Math.ceil(mMax*1.12/50)*50;
+  const slot = cw/n, barW = Math.max(5, Math.min(18, slot*0.6));
+  const yMM = v => T + ch - Math.max(0, Math.min(1, v/yTop))*ch;
+  const yP = v => T + ch - Math.max(0, Math.min(100, v))/100*ch;
+  const xC = i => L + i*slot + slot/2;
+  const fmtMM = v => fmtDE(v, v%1 ? 1 : 0);
+  const G = {l:['#bae6fd','#38bdf8'], m:['#60a5fa','#2563eb'], h:['#c4b5fd','#7c3aed'], s:['#ffffff','#cbd5e1']};
+  let defs = '';
+  Object.keys(G).forEach(k=>{ defs += `<linearGradient id="rg${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${G[k][0]}"/><stop offset="100%" stop-color="${G[k][1]}"/></linearGradient>`; });
+  defs += `<clipPath id="rgClip"><rect x="${L}" y="${T-2}" width="${cw}" height="${ch+4}"/></clipPath>`;
+  let svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${defs}</defs>`;
+  svg += nightBands(cfg.night, i=>L+i*slot, j=>L+(j+1)*slot, T, ch);
+  for(let k=0;k<=4;k++){
+    const y = T + ch - ch*k/4;
+    svg += `<line x1="${L}" y1="${y.toFixed(1)}" x2="${W-R}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,${k===0?.16:.07})"${k===0?'':' stroke-dasharray="2 6"'}/>`;
+    svg += `<text x="${L-7}" y="${(y+4).toFixed(1)}" text-anchor="end" font-size="${fs}" fill="rgba(125,211,252,.85)">${fmtMM(yTop*k/4)}</text>`;
+    svg += `<text x="${W-R+6}" y="${(y+4).toFixed(1)}" text-anchor="start" font-size="${fs}" fill="rgba(196,181,253,.8)">${k*25}%</text>`;
+  }
+  svg += `<text x="${L-7}" y="${T-9}" text-anchor="end" font-size="${fs-1}" font-weight="700" fill="rgba(125,211,252,.85)">mm</text>`;
+  xTicks(cfg.times, n, wide).forEach(tk=>{
+    const x = tk.i===0 ? L+(slot-barW)/2 : xC(tk.i);
+    svg += `<text x="${x.toFixed(1)}" y="${H-7}" text-anchor="${tk.i===0?'start':'middle'}" font-size="${fs}" font-weight="${tk.i===0?700:400}" fill="rgba(255,255,255,${tk.i===0?.85:.5})">${tk.txt}</text>`;
+  });
+  mm.forEach((v,i)=>{
+    const x = L+i*slot+(slot-barW)/2, c = rainCat(v, sn[i]);
+    const h = v >= 0.05 ? Math.max(4, (Math.min(yTop, v)/yTop)*ch) : 2.5, y = T+ch-h;
+    svg += `<rect x="${x.toFixed(1)}" y="${T}" width="${barW.toFixed(1)}" height="${ch}" rx="${(barW/2).toFixed(1)}" fill="rgba(255,255,255,.03)"/>`;
+    svg += `<rect class="bar-r" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(barW/2, h/2).toFixed(1)}" fill="${c.k==='0' ? 'rgba(255,255,255,.14)' : `url(#rg${c.k})`}" style="animation-delay:${i*22}ms"/>`;
+  });
+  /* Wahrscheinlichkeit als Linie */
+  const pp = pr.map((v,i)=>({x:xC(i), y:yP(v)}));
+  const line = smoothPath(pp);
+  svg += `<g clip-path="url(#rgClip)"><path d="${line}" fill="none" stroke="#c4b5fd" stroke-width="7" stroke-opacity=".12" stroke-linecap="round" stroke-linejoin="round"/><path class="draw" d="${line}" fill="none" stroke="#c4b5fd" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/></g>`;
+  if(mMax >= 0.05){
+    const mi = argMax(mm), cy = Math.max((fs+9)/2+1, yMM(mm[mi])-15);
+    svg += pillSvg(xC(mi), cy, `${fmtDE(mm[mi],1)} mm`, '#7dd3fc', fs, L, W-R);
+  }
+  svg += `<g class="hover-group" opacity="0"><rect class="hover-col" y="${T}" height="${ch}" rx="8" fill="rgba(255,255,255,.08)"/><circle class="hover-dot" r="4.5" fill="#fff" stroke="#c4b5fd" stroke-width="2.5"/></g></svg>`;
+  box.innerHTML = svg;
+  const svgEl = box.querySelector('svg'), hover = svgEl.querySelector('.hover-group'), col = svgEl.querySelector('.hover-col'), hd = svgEl.querySelector('.hover-dot');
+  function hideHover(){ hover.setAttribute('opacity','0'); tooltip.hidden = true; }
+  function onMove(e){
+    const rect = svgEl.getBoundingClientRect(), mx = (e.clientX-rect.left)*(W/rect.width);
+    let idx = Math.floor((mx-L)/slot); idx = Math.max(0, Math.min(n-1, idx));
+    hover.setAttribute('opacity','1'); col.setAttribute('x', L+idx*slot); col.setAttribute('width', slot);
+    hd.setAttribute('cx', pp[idx].x); hd.setAttribute('cy', pp[idx].y);
+    tooltip.innerHTML = cfg.tooltip(idx); tooltip.hidden = false;
+    placeTooltip(tooltip, xC(idx), Math.min(yMM(mm[idx]), pp[idx].y), W);
+  }
+  svgEl.addEventListener('pointermove', onMove);
+  svgEl.addEventListener('pointerdown', onMove);
+  svgEl.addEventListener('pointerleave', hideHover);
+  svgEl.addEventListener('pointercancel', hideHover);
 }
-svgEl.addEventListener('pointermove', onMove);
-svgEl.addEventListener('pointerdown', onMove);
-svgEl.addEventListener('pointerleave', hideHover);
-svgEl.addEventListener('pointercancel', hideHover);
+function bftTxt(v){
+  const b = [[1,'Windstille'],[6,'leiser Zug'],[12,'leichte Brise'],[20,'schwache Brise'],[29,'mäßige Brise'],[39,'frische Brise'],[50,'starker Wind'],[62,'steifer Wind'],[75,'stürmischer Wind'],[89,'Sturm'],[103,'schwerer Sturm'],[118,'orkanartiger Sturm']];
+  for(const x of b) if(v < x[0]) return x[1];
+  return 'Orkan';
+}
+function chartStats(items){
+  $('chartStats').innerHTML = items.map((x,i)=>`<div class="cs" style="--i:${i}"><small>${x[0]}</small><b>${x[1]}</b>${x[2] ? `<span>${x[2]}</span>` : ''}</div>`).join('');
+}
+/* ---------- Woche in Zahlen ---------- */
+function renderWeekStats(){
+  const d = lastData, D = d.daily, n = D.time.length;
+  if(!n){ $('statCard').hidden = true; return; }
+  $('statCard').hidden = false;
+  const num = (a, i) => (a && a[i]!=null && isFinite(a[i])) ? +a[i] : null;
+  const dayName = i => i===0 ? 'Heute' : dayDate(D.time[i]).toLocaleDateString('de-DE',{weekday:'long'});
+  const sums = D.time.map((_,i)=>num(D.precipitation_sum, i));
+  const suns = D.time.map((_,i)=>{ const v = num(D.sunshine_duration, i); return v==null ? null : v/3600; });
+  const maxs = D.time.map((_,i)=>num(D.temperature_2m_max, i)), mins = D.time.map((_,i)=>num(D.temperature_2m_min, i));
+  const gustA = D.wind_gusts_10m_max ? D.wind_gusts_10m_max : D.wind_speed_10m_max;
+  const gusts = D.time.map((_,i)=>num(gustA, i));
+  const top = (a, best) => { let k = -1; a.forEach((v,i)=>{ if(v!=null && (k<0 || (best>0 ? v>a[k] : v<a[k]))) k = i; }); return k; };
+  /* Balken: Regen pro Tag, darunter Sonnenstunden */
+  const VW = 320, VH = 150, cw = VW/n, bw = Math.min(22, cw*0.46), bT = 24, bH = 64, bB = bT+bH;
+  const sMax = Math.max(2, ...sums.map(v=>v||0));
+  let s = `<defs><linearGradient id="wkRain" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs>`;
+  s += `<line x1="0" y1="${bB}" x2="${VW}" y2="${bB}" stroke="rgba(255,255,255,.14)"/>`;
+  D.time.forEach((t,i)=>{
+    const cx = cw*i + cw/2, v = sums[i], h = v!=null && v >= 0.05 ? Math.max(3, v/sMax*bH) : 0;
+    s += `<rect x="${(cx-bw/2).toFixed(1)}" y="${bT}" width="${bw.toFixed(1)}" height="${bH}" rx="${(bw/2).toFixed(1)}" fill="rgba(255,255,255,.035)"/>`;
+    if(h) s += `<rect class="bar-r" x="${(cx-bw/2).toFixed(1)}" y="${(bB-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(bw/2, h/2).toFixed(1)}" fill="url(#wkRain)" style="animation-delay:${i*50}ms"/>`;
+    const lbl = v==null ? '–' : v >= 0.05 ? fmtDE(v, v < 10 ? 1 : 0) : '0';
+    s += `<text x="${cx.toFixed(1)}" y="${(h ? bB-h-6 : bB-6).toFixed(1)}" text-anchor="middle" class="wk-v${h ? '' : ' dim'}">${lbl}</text>`;
+    s += `<text x="${cx.toFixed(1)}" y="${bB+18}" text-anchor="middle" class="wk-d${i===0 ? ' now' : ''}">${i===0 ? 'Heute' : weekdayShort(t)}</text>`;
+    if(suns[i]!=null){
+      s += `<circle cx="${(cx-9).toFixed(1)}" cy="${bB+37}" r="3.6" fill="url(#gSun)"/><text x="${(cx-3).toFixed(1)}" y="${bB+41}" class="wk-s">${Math.round(suns[i])} h</text>`;
+    }
+  });
+  $('weekRain').innerHTML = s;
+  $('weekRainLeg').innerHTML = `<span><i class="lg-b"></i>Regen in mm</span>${suns.some(v=>v!=null) ? '<span><i class="lg-s"></i>Sonnenstunden</span>' : ''}`;
+  /* Kacheln */
+  const tiles = [];
+  const sv = sums.filter(v=>v!=null);
+  if(sv.length){
+    const tot = sv.reduce((a,b)=>a+b, 0), days = sv.filter(v=>v >= 1).length;
+    tiles.push(['Regen gesamt', `${fmtDE(tot, tot < 10 ? 1 : 0)} mm`, days ? `an ${days} ${days===1 ? 'Tag' : 'Tagen'}` : 'kaum Regen']);
+  }
+  const su = suns.filter(v=>v!=null);
+  if(su.length){
+    const tot = su.reduce((a,b)=>a+b, 0), k = top(suns, 1);
+    tiles.push(['Sonne gesamt', `${Math.round(tot)} h`, k>=0 && suns[k] >= 1 ? `am meisten ${dayName(k)}` : `Ø ${fmtDE(tot/su.length, 1)} h am Tag`]);
+  }
+  const kx = top(maxs, 1); if(kx>=0) tiles.push(['Wärmster Tag', `${tStr(maxs[kx])}°`, dayName(kx)]);
+  const kn = top(mins, -1); if(kn>=0) tiles.push(['Kälteste Nacht', `${tStr(mins[kn])}°`, dayName(kn) + (mins[kn] < 0 ? ' · Frost' : '')]);
+  const kg = top(gusts, 1); if(kg>=0) tiles.push([D.wind_gusts_10m_max ? 'Stärkste Böen' : 'Stärkster Wind', `${Math.round(gusts[kg])} km/h`, dayName(kg)]);
+  const mx = maxs.filter(v=>v!=null);
+  if(mx.length >= 6){
+    const a = avgOf(mx.slice(0,3)), b = avgOf(mx.slice(-3)), df = Math.round(b - a);
+    tiles.push(['Trend', `${df>0 ? '+' : df<0 ? '\u2212' : '±'}${Math.abs(df)}°`, df>=2 ? 'wird wärmer' : df<=-2 ? 'wird kälter' : 'bleibt ähnlich']);
+  }
+  $('weekStats').innerHTML = tiles.map((x,i)=>`<div class="cs" style="--i:${i}"><small>${x[0]}</small><b>${x[1]}</b><span>${x[2]}</span></div>`).join('');
 }
 function renderActiveChart(swap){
 if(!lastData) return;
 const h = hourData();
 if(!h.n) return;
-const {times, temps, feels, codes, precips, hum, winds, gusts, dirs, probs, night} = h;
-const at = i => i===0 ? 'jetzt' : 'um '+times[i].slice(11,16);
+const {times, temps, feels, codes, precips, hum, winds, gusts, dirs, probs, night, snow, dews} = h;
+const n = h.n;
+const today = lastData.daily.time[0];
+const at = i => i===0 ? 'jetzt' : (times[i].slice(0,10)!==today ? 'morgen ' : '')+'um '+times[i].slice(11,16);
 const label = i => i===0 ? 'Jetzt' : times[i].slice(11,16)+' Uhr';
 const dot = c => `<span class="tt-dot" style="background:${c}"></span>`;
 const box = $('mainChart').querySelector('.chart-svg');
+const avg = a => a.reduce((x,y)=>x+y, 0)/a.length;
 if(currentChart==='temp'){
 createLineChart({id:'cT', times, night, gradientTemp:true, annotate:true, fmt:v=>tStr(v)+'°',
 series:[{color:'#fb923c', values:temps, fill:true}],
 tooltip:i=>`<b>${label(i)}</b><br><span class="tt-row">${wxSvg(codes[i], !night[i], 'tt-ico')}${getInfo(codes[i], !night[i]).label}</span><br>${dot(tempColor(temps[i]))}<b>${tStr(temps[i])}°</b> · gefühlt ${tStr(feels[i])}°`});
 const mx = argMax(temps), mn = argMin(temps);
-$('chartInsight').innerHTML = `Tiefst <b>${tStr(temps[mn])}°</b> ${at(mn)} · Höchst <b>${tStr(temps[mx])}°</b> ${at(mx)}`;
+$('chartInsight').innerHTML = `Gefühlt zwischen <b>${tStr(Math.min(...feels))}°</b> und <b>${tStr(Math.max(...feels))}°</b>`;
+chartStats([['Höchst', `${tStr(temps[mx])}°`, at(mx)], ['Tiefst', `${tStr(temps[mn])}°`, at(mn)], ['Durchschnitt', `${tStr(avg(temps))}°`, `Spanne ${Math.round(temps[mx]-temps[mn])}°`]]);
 } else if(currentChart==='rain'){
-createBarChart({times, night, values:probs,
-tooltip:i=>`<b>${label(i)}</b><br>${dot('#7dd3fc')}Regen <b>${Math.round(probs[i])} %</b><br>${dot('#2563eb')}${fmtDE(precips[i],1)} mm`});
-const mx = argMax(probs);
-$('chartInsight').innerHTML = probs[mx]>0 ? `Höchste Regenchance <b>${Math.round(probs[mx])} %</b> ${at(mx)}` : 'Kein Regen erwartet';
+createRainChart({times, night, mm:precips, probs, snow,
+tooltip:i=>{ const c = rainCat(precips[i], snow[i]); return `<b>${label(i)}</b><br>${dot('#7dd3fc')}Menge <b>${fmtDE(precips[i],1)} mm</b>${c.k!=='0' ? ' · '+c.txt : ''}${snow[i]>0 ? `<br>${dot('#e2e8f0')}Schnee <b>${fmtDE(snow[i],1)} cm</b>` : ''}<br>${dot('#c4b5fd')}Chance <b>${Math.round(probs[i])} %</b>`; }});
+const wet = precips.map(v=>v>=0.1), sum = precips.reduce((a,b)=>a+b, 0), hrs = wet.filter(Boolean).length;
+const first = wet.indexOf(true);
+const he = i => (times[i].slice(0,10)!==today ? 'morgen ' : '') + (+times[i].slice(11,13)) + ' Uhr';
+let txt;
+if(first < 0){
+const pm = Math.max(...probs);
+txt = pm >= 30 ? `Kaum Regen erwartet, höchstens <b>${Math.round(pm)} %</b> Chance` : 'Die nächsten 24 Stunden <b>trocken</b>';
+} else {
+let end = first;
+while(end+1 < n && (wet[end+1] || (end+2 < n && wet[end+2]))) end++;
+const start = first <= 1 ? '<b>Regen jetzt</b>' : `<b>Regen ab etwa ${he(first-1)}</b>`;
+txt = end >= n-1 ? `${start}, hält länger an` : `${start}, bis etwa <b>${he(end)}</b>`;
+}
+$('chartInsight').innerHTML = `${txt}<span class="lg"><span><i class="lg-b"></i>Menge (mm)</span><span><i class="lg-l"></i>Chance (%)</span></span>`;
+const mi = argMax(precips);
+chartStats([['Summe 24 h', `${fmtDE(sum, sum < 10 ? 1 : 0)} mm`, sum >= 0.05 ? (snow.some(v=>v>0) ? 'Regen und Schnee' : 'Regen') : 'trocken'],
+['Regenstunden', `${hrs} h`, hrs ? `von 24 Stunden` : 'keine'],
+['Stärkste Stunde', precips[mi] >= 0.05 ? `${fmtDE(precips[mi],1)} mm` : '–', precips[mi] >= 0.05 ? at(mi) : 'kein Regen']]);
 } else if(currentChart==='wind'){
 createLineChart({id:'cW', times, night, arrows:dirs, minZero:true,
 series:[{color:'#38bdf8', values:winds, fill:true},{color:'#f472b6', values:gusts, dashed:true}],
 tooltip:i=>`<b>${label(i)}</b><br>${dot('#38bdf8')}Wind <b>${Math.round(winds[i])} km/h</b>${dirs && dirs[i]!=null ? ' aus '+windDir(dirs[i]) : ''}<br>${dot('#f472b6')}Böen <b>${Math.round(gusts[i])} km/h</b>`});
-const mx = argMax(gusts);
-$('chartInsight').innerHTML = `Stärkste Böen <b>${Math.round(gusts[mx])} km/h</b> ${at(mx)}`;
+const mx = argMax(gusts), mw = argMax(winds);
+$('chartInsight').innerHTML = `Stärkster Wind <b>${Math.round(winds[mw])} km/h</b> – ${bftTxt(winds[mw])}`;
+let dirTxt = '–';
+if(dirs){
+let sx = 0, sy = 0;
+dirs.forEach((d,i)=>{ if(d!=null && isFinite(d)){ const w = Math.max(0.1, winds[i]); sx += w*Math.sin(d*Math.PI/180); sy += w*Math.cos(d*Math.PI/180); } });
+if(sx || sy) dirTxt = 'aus ' + windDir((Math.atan2(sx, sy)*180/Math.PI + 360) % 360);
+}
+chartStats([['Durchschnitt', `${Math.round(avg(winds))} km/h`, bftTxt(avg(winds))], ['Stärkste Böe', `${Math.round(gusts[mx])} km/h`, at(mx)], ['Hauptrichtung', dirTxt, 'meiste Zeit']]);
 } else {
 createLineChart({id:'cH', times, night, yMin:0, yMax:100, fmt:v=>Math.round(v)+'%',
 band:{from:40, to:60, color:'#2dd4bf'},
 series:[{color:'#2dd4bf', values:hum, fill:true}],
-tooltip:i=>`<b>${label(i)}</b><br>${dot('#2dd4bf')}Feuchte <b>${Math.round(hum[i])} %</b>`});
-$('chartInsight').innerHTML = `Zwischen <b>${Math.round(Math.min(...hum))} %</b> und <b>${Math.round(Math.max(...hum))} %</b>`;
+tooltip:i=>`<b>${label(i)}</b><br>${dot('#2dd4bf')}Feuchte <b>${Math.round(hum[i])} %</b>${dews ? `<br>${dot('#a78bfa')}Taupunkt <b>${tStr(dews[i])}°</b>` : ''}`});
+const lo = Math.min(...hum), hi = Math.max(...hum);
+if(dews){
+const dm = Math.max(...dews);
+const feel = dm < 10 ? 'trocken' : dm < 16 ? 'angenehm' : dm < 18 ? 'etwas schwül' : dm < 21 ? 'schwül' : 'sehr schwül';
+$('chartInsight').innerHTML = `Luft: <b>${feel}</b> (Taupunkt bis ${tStr(dm)}°)`;
+} else $('chartInsight').innerHTML = `Zwischen <b>${Math.round(lo)} %</b> und <b>${Math.round(hi)} %</b>`;
+chartStats([['Durchschnitt', `${Math.round(avg(hum))} %`, 'Luftfeuchte'], ['Spanne', `${Math.round(lo)}–${Math.round(hi)} %`, '24 Stunden'], ['Taupunkt', dews ? `${tStr(dews[0])}°` : '–', 'jetzt']]);
 }
-if(swap){ box.classList.remove('swap'); void box.offsetWidth; box.classList.add('swap'); }
+if(swap){ box.classList.remove('swap'); void box.offsetWidth; box.classList.add('swap'); const st = $('chartStats'); st.classList.remove('swap'); void st.offsetWidth; st.classList.add('swap'); }
 if($('chartCard').classList.contains('in')) drawPaths($('mainChart'));
 }
 function setTab(name){
@@ -2158,6 +2309,7 @@ document.title = `${place.name} ${tStr(cur.temperature_2m)}° · Wetter`;
 renderHero(cur, data, lastStart);
 renderHourly();
 renderWeek();
+renderWeekStats();
 renderActiveChart(false);
 W = computeWidgets(cur, data, lastStart);
 if(isNew) watchReveals(true);
@@ -2914,7 +3066,7 @@ return `<div class="tl-row${i===last ? ' end' : ''}" id="rtRow${i}" style="--i:$
 const days = (depMs - Date.now())/864e5;
 const sure = days < 2 ? 'hoch' : days < 5 ? 'mittel' : 'gering';
 const A = R.from, B = R.to;
-$('rtNote').innerHTML = `Fahrzeit ohne Verkehr und Pausen · Wetter alle ${R.iv||15} min · Vorhersage-Sicherheit: <b>${sure}</b><br><a href="https://maps.apple.com/?saddr=${(+A.lat).toFixed(5)},${(+A.lon).toFixed(5)}&daddr=${(+B.lat).toFixed(5)},${(+B.lon).toFixed(5)}&dirflg=d" target="_blank" rel="noopener noreferrer">In Apple Karten öffnen</a> · Strecke: OpenStreetMap · Karte: OpenFreeMap, OpenMapTiles · Wetter: Open-Meteo · Orte: Photon · v12`;
+$('rtNote').innerHTML = `Fahrzeit ohne Verkehr und Pausen · Wetter alle ${R.iv||15} min · Vorhersage-Sicherheit: <b>${sure}</b><br><a href="https://maps.apple.com/?saddr=${(+A.lat).toFixed(5)},${(+A.lon).toFixed(5)}&daddr=${(+B.lat).toFixed(5)},${(+B.lon).toFixed(5)}&dirflg=d" target="_blank" rel="noopener noreferrer">In Apple Karten öffnen</a> · Strecke: OpenStreetMap · Karte: OpenFreeMap, OpenMapTiles · Wetter: Open-Meteo · Orte: Photon · v13`;
 const res = $('rtResult');
 res.hidden = false;
 res.classList.remove('page-in'); void res.offsetWidth; res.classList.add('page-in');
