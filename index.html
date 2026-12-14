@@ -472,7 +472,7 @@ body.is-loading main{opacity:.75}
 .tm-pane{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;will-change:transform}
 .tm-tiles,.tm-layer{position:absolute;left:0;top:0;width:100%;height:100%}
 .tm-layer{transform-origin:0 0}
-.tm-layer img{position:absolute;max-width:none;opacity:0;transition:opacity .35s ease;pointer-events:none;-webkit-user-drag:none}
+.tm-layer img{position:absolute;max-width:none;opacity:0;transition:opacity .35s ease;pointer-events:none;-webkit-user-drag:none;filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.88) saturate(.55)}
 .tm-layer img.ok,.tm-old img{opacity:1}
 .tm-svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .tm-svg .tm-hit{pointer-events:all;cursor:pointer}
@@ -2811,7 +2811,7 @@ return `<div class="tl-row${i===last ? ' end' : ''}" id="rtRow${i}" style="--i:$
 const days = (depMs - Date.now())/864e5;
 const sure = days < 2 ? 'hoch' : days < 5 ? 'mittel' : 'gering';
 const A = R.from, B = R.to;
-$('rtNote').innerHTML = `Fahrzeit ohne Verkehr und Pausen · Wetter alle ${R.iv||15} min · Vorhersage-Sicherheit: <b>${sure}</b><br><a href="https://maps.apple.com/?saddr=${(+A.lat).toFixed(5)},${(+A.lon).toFixed(5)}&daddr=${(+B.lat).toFixed(5)},${(+B.lon).toFixed(5)}&dirflg=d" target="_blank" rel="noopener noreferrer">In Apple Karten öffnen</a> · Strecke und Karte: OpenStreetMap, CARTO · Wetter: Open-Meteo · Orte: Photon`;
+$('rtNote').innerHTML = `Fahrzeit ohne Verkehr und Pausen · Wetter alle ${R.iv||15} min · Vorhersage-Sicherheit: <b>${sure}</b><br><a href="https://maps.apple.com/?saddr=${(+A.lat).toFixed(5)},${(+A.lon).toFixed(5)}&daddr=${(+B.lat).toFixed(5)},${(+B.lon).toFixed(5)}&dirflg=d" target="_blank" rel="noopener noreferrer">In Apple Karten öffnen</a> · Strecke und Karte: OpenStreetMap · Wetter: Open-Meteo · Orte: Photon`;
 const res = $('rtResult');
 res.hidden = false;
 res.classList.remove('page-in'); void res.offsetWidth; res.classList.add('page-in');
@@ -2844,7 +2844,7 @@ return `<b>${hmTxt(r.ms)} Uhr · ${esc(nm.txt)}</b><br>${parts.join(' · ')}${fl
 function tmInit(){
 if(rtLeaf) return rtLeaf;
 const box = $('rtLeaf');
-box.innerHTML = '<div class="tm-pane"><div class="tm-tiles"></div><svg class="tm-svg"></svg><div class="tm-mks"></div></div><div class="tm-pop" hidden></div><div class="tm-zoom"><button type="button" data-z="1" aria-label="Vergrößern">+</button><button type="button" data-z="-1" aria-label="Verkleinern">−</button></div><div class="tm-attr">© OpenStreetMap · © CARTO</div>';
+box.innerHTML = '<div class="tm-pane"><div class="tm-tiles"></div><svg class="tm-svg"></svg><div class="tm-mks"></div></div><div class="tm-pop" hidden></div><div class="tm-zoom"><button type="button" data-z="1" aria-label="Vergrößern">+</button><button type="button" data-z="-1" aria-label="Verkleinern">−</button></div><div class="tm-attr">© OpenStreetMap-Mitwirkende</div>';
 const S = rtLeaf = {box, pane:box.querySelector('.tm-pane'), tiles:box.querySelector('.tm-tiles'), svg:box.querySelector('.tm-svg'), mks:box.querySelector('.tm-mks'), pop:box.querySelector('.tm-pop'),
 z:8, clat:50, clon:10, ox:0, oy:0, full:false, needFit:false, data:null, popI:-1, ptr:{}, g:null, moved:false, busy:false};
 S.tiles.addEventListener('load', e=>{ if(e.target.tagName==='IMG') e.target.classList.add('ok'); }, true);
@@ -2939,11 +2939,11 @@ S.needFit = false;
 const P = S.data.P;
 let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
 P.forEach(p=>{ const x = mX(p[1], 0), y = mY(p[0], 0); if(x<x0) x0 = x; if(x>x1) x1 = x; if(y<y0) y0 = y; if(y>y1) y1 = y; });
-const padX = 34, padT = 54, padB = 30;
-const z = Math.log(Math.min((W - 2*padX) / Math.max(x1 - x0, 1e-9), (H - padT - padB) / Math.max(y1 - y0, 1e-9))) / Math.LN2;
+const padL = 34, padR = 64, padT = 54, padB = 30;
+const z = Math.log(Math.min((W - padL - padR) / Math.max(x1 - x0, 1e-9), (H - padT - padB) / Math.max(y1 - y0, 1e-9))) / Math.LN2;
 S.z = Math.max(3, Math.min(14, z));
 const k = Math.pow(2, S.z);
-S.clon = mLon((x0 + x1) / 2, 0);
+S.clon = mLon((x0 + x1) / 2 + (padR - padL) / 2 / k, 0);
 S.clat = mLat((y0 + y1) / 2 - (padT - padB) / 2 / k, 0);
 tmRender();
 }
@@ -2955,12 +2955,11 @@ if(!W || !H){ S.needFit = true; return; }
 const z = S.z, zi = Math.max(0, Math.min(18, Math.round(z))), ts = TILE * Math.pow(2, z - zi), n = Math.pow(2, zi);
 const ox = mX(S.clon, z) - W/2, oy = mY(S.clat, z) - H/2;
 S.ox = ox; S.oy = oy;
-const r = (window.devicePixelRatio || 1) > 1 ? '@2x' : '';
 const tx0 = Math.floor(ox/ts), tx1 = Math.floor((ox + W)/ts), ty0 = Math.max(0, Math.floor(oy/ts)), ty1 = Math.min(n-1, Math.floor((oy + H)/ts));
 let h = '';
 for(let ty=ty0; ty<=ty1; ty++) for(let tx=tx0; tx<=tx1; tx++){
 const x = ((tx % n) + n) % n;
-h += `<img src="https://${'abcd'[(x + ty) % 4]}.basemaps.cartocdn.com/dark_all/${zi}/${x}/${ty}${r}.png" style="left:${(tx*ts - ox).toFixed(1)}px;top:${(ty*ts - oy).toFixed(1)}px;width:${(ts + .6).toFixed(1)}px;height:${(ts + .6).toFixed(1)}px" alt="" draggable="false">`;
+h += `<img src="https://tile.openstreetmap.org/${zi}/${x}/${ty}.png" style="left:${(tx*ts - ox).toFixed(1)}px;top:${(ty*ts - oy).toFixed(1)}px;width:${(ts + .6).toFixed(1)}px;height:${(ts + .6).toFixed(1)}px" alt="" draggable="false">`;
 }
 const old = S.tiles.querySelectorAll('.tm-layer');
 for(let i=0; i<old.length-1; i++) old[i].remove();
