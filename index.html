@@ -465,10 +465,34 @@ body.is-loading main{opacity:.75}
 .tl-wx small{display:inline-flex;align-items:center;gap:2px;font-size:11.5px;font-weight:700;color:var(--rain);white-space:nowrap;font-variant-numeric:tabular-nums}
 .tl-wx small .ui{width:10px;height:10px}
 .tl-wx small.wd{color:var(--txt3);font-weight:600}
-.rt-leafwrap{position:relative;height:320px;margin-top:2px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#0b1020;animation:fadeIn .5s ease both}
+.rt-leafwrap{position:relative;height:340px;margin-top:2px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#0b1020;animation:fadeIn .5s ease both}
 .rt-leafwrap.full{position:fixed;inset:0;z-index:260;height:auto;margin:0;border:0;border-radius:0}
 .rt-leaf{position:absolute;inset:0;overflow:hidden;background:#0b1020;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .rt-leafwrap.full .rt-leaf{touch-action:none}
+#rtGl{position:absolute!important;left:0;top:0;width:100%;height:100%;background:#0b1020}
+.rt-leafwrap:not(.full) #rtGl .maplibregl-canvas-container,.rt-leafwrap:not(.full) #rtGl .maplibregl-canvas{touch-action:pan-y!important;cursor:pointer}
+.rt-leafwrap.full #rtGl .maplibregl-ctrl-bottom-left{bottom:var(--sab);left:var(--sal)}
+.gl-mk{width:0;height:0;cursor:pointer}
+.rt-load{position:absolute;inset:0;z-index:4;display:none;align-items:center;justify-content:center;pointer-events:none}
+.rt-leafwrap.wait .rt-load{display:flex}
+.gl-ctrl{position:absolute;z-index:6;right:max(12px,var(--sar));bottom:calc(var(--sab) + 96px);display:flex;flex-direction:column;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:rgba(9,13,24,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 6px 18px rgba(0,0,0,.45);animation:fadeIn .4s ease both}
+.gl-ctrl button{width:48px;height:48px;border:0;background:none;color:#fff;font-size:22px;font-weight:600;line-height:1;display:grid;place-items:center;cursor:pointer}
+.gl-ctrl button [data-ui]{font-size:19px}
+.gl-ctrl button+button{border-top:1px solid rgba(255,255,255,.12)}
+.gl-ctrl button:active{background:rgba(255,255,255,.12)}
+.gl-play{position:absolute;z-index:6;left:0;right:0;bottom:calc(var(--sab) + 24px);width:max-content;margin:0 auto;display:flex;align-items:center;gap:9px;height:52px;padding:0 24px;border-radius:999px;border:0;background:#0a84ff;color:#fff;font-size:16px;font-weight:700;white-space:nowrap;box-shadow:0 10px 26px rgba(10,132,255,.45);cursor:pointer;animation:fadeUp .5s var(--ease) both;transition:transform .15s ease}
+.gl-play:active{transform:scale(.95)}
+.gl-play .ui{font-size:17px}
+.gl-info{position:absolute;z-index:6;left:max(12px,var(--sal));right:calc(max(12px,var(--sar)) + 58px);top:calc(var(--sat) + 12px);display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;background:rgba(9,13,24,.92);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 26px rgba(0,0,0,.5);animation:fadeUp .4s var(--ease) both}
+.gi-ico{width:40px;height:40px;flex-shrink:0}
+.gi-t{min-width:0;display:flex;flex-direction:column}
+.gi-t b{font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gi-t small{font-size:13px;color:var(--txt2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gl-car{width:22px;height:22px;border-radius:50%;background:#0a84ff;border:3px solid #fff;box-shadow:0 0 0 7px rgba(10,132,255,.28),0 4px 12px rgba(0,0,0,.5)}
+.gl-pop .maplibregl-popup-content{background:rgba(9,13,24,.96);color:#fff;border-radius:14px;border:1px solid rgba(255,255,255,.14);padding:9px 12px;font:13px/1.5 system-ui,-apple-system,sans-serif;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.gl-pop.maplibregl-popup-anchor-bottom .maplibregl-popup-tip{border-top-color:rgba(9,13,24,.96)}
+.gl-pop.maplibregl-popup-anchor-top .maplibregl-popup-tip{border-bottom-color:rgba(9,13,24,.96)}
+.gl-pop .pf{color:#fcd34d;font-weight:700}
 .tm-pane{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;will-change:transform}
 .tm-tiles,.tm-layer{position:absolute;left:0;top:0;width:100%;height:100%}
 .tm-layer{transform-origin:0 0}
@@ -709,7 +733,7 @@ body.map-full{overflow:hidden}
 </section>
 <div id="rtResult" hidden>
 <section class="card"><div class="card-label"><span data-ui="route"></span>Deine Fahrt</div><div id="rtSummary"></div></section>
-<section class="card" id="rtMapCard"><div class="card-label"><span data-ui="map"></span>Strecke</div><div class="rt-leafwrap" id="rtLeafWrap" hidden><div id="rtLeaf" class="rt-leaf"></div><button id="rtFull" class="rt-full" type="button" aria-label="Karte vergrößern"><span data-ui="expand"></span></button></div><div class="rt-legend"><span><i style="border-color:#4ade80"></i>trocken</span><span><i style="border-color:#60a5fa"></i>Regen</span><span><i style="border-color:#fbbf24"></i>Achtung</span><span><i style="border-color:#f87171"></i>Gefahr</span></div></section>
+<section class="card" id="rtMapCard"><div class="card-label"><span data-ui="map"></span>Strecke</div><div class="rt-leafwrap" id="rtLeafWrap" hidden><div id="rtGl" class="rt-gl" hidden></div><div id="rtLeaf" class="rt-leaf"></div><div class="rt-load"><span class="spinner"></span></div><div id="glInfo" class="gl-info" hidden></div><div id="glCtrl" class="gl-ctrl" hidden><button type="button" data-a="fit" aria-label="Ganze Strecke"><span data-ui="fit"></span></button><button type="button" data-a="in" aria-label="Vergrößern">+</button><button type="button" data-a="out" aria-label="Verkleinern">−</button></div><button id="glPlay" class="gl-play" type="button" hidden><span data-ui="play"></span><span>Fahrt ansehen</span></button><button id="rtFull" class="rt-full" type="button" aria-label="Karte vergrößern"><span data-ui="expand"></span></button></div><div class="rt-legend"><span><i style="border-color:#4ade80"></i>trocken</span><span><i style="border-color:#60a5fa"></i>Regen</span><span><i style="border-color:#fbbf24"></i>Achtung</span><span><i style="border-color:#f87171"></i>Gefahr</span></div></section>
 <section class="card"><div class="card-label"><span data-ui="clock"></span>Wetter unterwegs</div><div id="rtTimeline"></div></section>
 <p class="rt-note" id="rtNote"></p>
 </div>
@@ -799,6 +823,8 @@ swap:'<path d="M7 20V4M3 8l4-4 4 4"/><path d="M17 4v16M21 16l-4 4-4-4"/>',
 route:'<circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/>',
 check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
 expand:'<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
+play:'<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>',
+fit:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.5"/>',
 bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/>',
 shirt:'<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>'
 };
@@ -2108,11 +2134,11 @@ if(changed && !initial){
 el.classList.remove('page-in'); void el.offsetWidth; el.classList.add('page-in');
 try{ window.scrollTo(0,0); }catch(e){}
 }
-if(name!=='route' && rtLeaf && rtLeaf.full) rtSetFull(false);
+if(name!=='route' && rtFullOn) rtSetFull(false);
 if(name==='map') stopFx();
 else if(!fxRunning && fxMode && ANIM_MODES.indexOf(fxMode)>=0) startFx(fxMode);
 if(name==='weather'){ renderActiveChart(false); updateHourFade(); }
-else if(name==='route'){ initRoute(); if(rtLeaf) setTimeout(()=>{ if(!rtLeaf || page!=='route') return; if(rtLeaf.needFit) tmFit(); else tmRender(); }, 80); }
+else if(name==='route'){ initRoute(); if(rtMapMode) setTimeout(()=>{ if(page==='route') rtMapRefresh(false); }, 80); }
 else if(name==='map') ensureMap();
 else ensureHist();
 updateMini();
@@ -2811,7 +2837,7 @@ return `<div class="tl-row${i===last ? ' end' : ''}" id="rtRow${i}" style="--i:$
 const days = (depMs - Date.now())/864e5;
 const sure = days < 2 ? 'hoch' : days < 5 ? 'mittel' : 'gering';
 const A = R.from, B = R.to;
-$('rtNote').innerHTML = `Fahrzeit ohne Verkehr und Pausen · Wetter alle ${R.iv||15} min · Vorhersage-Sicherheit: <b>${sure}</b><br><a href="https://maps.apple.com/?saddr=${(+A.lat).toFixed(5)},${(+A.lon).toFixed(5)}&daddr=${(+B.lat).toFixed(5)},${(+B.lon).toFixed(5)}&dirflg=d" target="_blank" rel="noopener noreferrer">In Apple Karten öffnen</a> · Strecke und Karte: OpenStreetMap · Wetter: Open-Meteo · Orte: Photon`;
+$('rtNote').innerHTML = `Fahrzeit ohne Verkehr und Pausen · Wetter alle ${R.iv||15} min · Vorhersage-Sicherheit: <b>${sure}</b><br><a href="https://maps.apple.com/?saddr=${(+A.lat).toFixed(5)},${(+A.lon).toFixed(5)}&daddr=${(+B.lat).toFixed(5)},${(+B.lon).toFixed(5)}&dirflg=d" target="_blank" rel="noopener noreferrer">In Apple Karten öffnen</a> · Strecke: OpenStreetMap · Karte: OpenFreeMap, OpenMapTiles · Wetter: Open-Meteo · Orte: Photon · v8`;
 const res = $('rtResult');
 res.hidden = false;
 res.classList.remove('page-in'); void res.offsetWidth; res.classList.add('page-in');
@@ -3013,53 +3039,342 @@ const pw = Math.min(240, S.pop.offsetWidth || 220);
 S.pop.style.left = Math.max(pw/2 + 8, Math.min(W - pw/2 - 8, x)).toFixed(1) + 'px';
 S.pop.style.top = Math.max(S.pop.offsetHeight + 46, y).toFixed(1) + 'px';
 }
-function rtDrawLeaf(rows){
-const R = rtRoute, P = R && R.path, PD = R && R.pathD, last = rows.length-1;
-if(!P || !PD || P.length < 2) return;
-try{
-$('rtLeafWrap').hidden = false;
-$('rtMapCard').classList.add('leaf');
-const S = tmInit();
-const sc = rows[last].p.d > 0 ? PD[PD.length-1] / rows[last].p.d : 1;
-const cut = rows.map((r,i)=> i===last ? Infinity : (r.p.d + rows[i+1].p.d)/2*sc);
-const segs = [];
-let j = 0, prev = null;
-rows.forEach((r,i)=>{
-const seg = prev ? [prev] : [];
-while(j < P.length && PD[j] <= cut[i]){ seg.push(P[j]); j++; }
-if(seg.length >= 2) segs.push({p:seg, c:RT_COL[rtState(r)]});
-if(seg.length) prev = seg[seg.length-1];
-});
-const order = rows.slice().sort((a,b)=>{
-const pa = (a.i===0 || a.i===last) ? 0 : 4 - rtState(a), pb = (b.i===0 || b.i===last) ? 0 : 4 - rtState(b);
-return pa - pb || a.i - b.i;
-});
-S.data = {rows, P, PD, last, segs, order};
-S.popI = -1;
-S.box.classList.remove('static');
-tmFit();
-setTimeout(()=>{ if(rtLeaf) rtLeaf.box.classList.add('static'); }, 700);
-}catch(e){
-console.error(e);
-$('rtLeafWrap').hidden = true;
-$('rtMapCard').classList.remove('leaf');
+function rtSegs(rows){
+  const R = rtRoute, P = R.path, PD = R.pathD, last = rows.length-1;
+  const sc = rows[last].p.d > 0 ? PD[PD.length-1] / rows[last].p.d : 1;
+  const cut = rows.map((r,i)=> i===last ? Infinity : (r.p.d + rows[i+1].p.d)/2*sc);
+  const segs = [];
+  let j = 0, prev = null;
+  rows.forEach((r,i)=>{
+    const seg = prev ? [prev] : [];
+    while(j < P.length && PD[j] <= cut[i]){ seg.push(P[j]); j++; }
+    if(seg.length >= 2) segs.push({p:seg, c:RT_COL[rtState(r)]});
+    if(seg.length) prev = seg[seg.length-1];
+  });
+  return segs;
 }
+function rtOrder(rows){
+  const last = rows.length-1;
+  return rows.slice().sort((a,b)=>{
+    const pa = (a.i===0 || a.i===last) ? 0 : 4 - rtState(a), pb = (b.i===0 || b.i===last) ? 0 : 4 - rtState(b);
+    return pa - pb || a.i - b.i;
+  });
+}
+/* Einfache Kachelkarte – nur als Rückfall */
+function tmDraw(rows){
+  const R = rtRoute, last = rows.length-1;
+  const S = tmInit();
+  S.data = {rows, P:R.path, PD:R.pathD, last, segs:rtSegs(rows), order:rtOrder(rows)};
+  S.popI = -1;
+  S.box.classList.remove('static');
+  tmFit();
+  setTimeout(()=>{ if(rtLeaf) rtLeaf.box.classList.add('static'); }, 700);
+}
+
+/* ---- Navi-Karte (MapLibre + OpenFreeMap, ohne API-Schlüssel) ---- */
+const GL_VER = '4.7.1';
+const GL_CDN = ['https://unpkg.com/maplibre-gl@'+GL_VER+'/dist/', 'https://cdn.jsdelivr.net/npm/maplibre-gl@'+GL_VER+'/dist/'];
+const GL_STYLES = ['https://tiles.openfreemap.org/styles/dark', 'https://tiles.openfreemap.org/styles/liberty'];
+let glP = null, G = null, rtMapMode = '', rtFullOn = false, rtMapSeq = 0, rtHome = null, rtNext = null;
+function loadTag(tag, url){
+  return new Promise(res=>{
+    const el = document.createElement(tag);
+    let done = false, t = null;
+    const end = ok => { if(done) return; done = true; clearTimeout(t); res(ok); };
+    t = setTimeout(()=>end(false), 12000);
+    el.onload = ()=>end(true);
+    el.onerror = ()=>end(false);
+    if(tag==='link'){ el.rel = 'stylesheet'; el.href = url; } else { el.async = true; el.src = url; }
+    document.head.appendChild(el);
+  });
+}
+function glOk(){ return !!(window.maplibregl && window.maplibregl.Map && window.maplibregl.Marker); }
+function loadGL(){
+  if(!glP){
+    glP = (async ()=>{
+      try{
+        const c = document.createElement('canvas');
+        if(!(c.getContext && (c.getContext('webgl2') || c.getContext('webgl')))) return null;
+      }catch(e){ return null; }
+      for(let k=0; k<GL_CDN.length && !glOk(); k++){
+        const r = await Promise.all([loadTag('link', GL_CDN[k]+'maplibre-gl.css'), loadTag('script', GL_CDN[k]+'maplibre-gl.js')]);
+        if(!r[0]) continue;
+      }
+      if(!glOk()) return null;
+      for(const u of GL_STYLES){
+        try{
+          const s = await fetchJSON(u, 12000);
+          if(s && s.version===8 && Array.isArray(s.layers) && s.sources) return s;
+        }catch(e){ console.warn('Kartenstil:', e && e.message); }
+      }
+      return null;
+    })();
+  }
+  return glP;
+}
+function glPad(){
+  const box = $('rtGl'), W = box.clientWidth || 340, H = box.clientHeight || 340;
+  const p = rtFullOn ? {top:96, bottom:150, left:44, right:76} : {top:58, bottom:30, left:34, right:66};
+  const fx = Math.min(1, (W - 60) / (p.left + p.right)), fy = Math.min(1, (H - 60) / (p.top + p.bottom));
+  return {top:Math.round(p.top*fy), bottom:Math.round(p.bottom*fy), left:Math.round(p.left*fx), right:Math.round(p.right*fx)};
+}
+function glBounds(P){
+  let a0 = 90, a1 = -90, o0 = 180, o1 = -180;
+  P.forEach(p=>{ if(p[0]<a0) a0 = p[0]; if(p[0]>a1) a1 = p[0]; if(p[1]<o0) o0 = p[1]; if(p[1]>o1) o1 = p[1]; });
+  return [[o0, a0], [o1, a1]];
+}
+function glFit(anim){
+  if(!G || !G.ready || !G.bounds) return;
+  const m = G.map, pad = glPad();
+  let cam = null;
+  try{ cam = m.cameraForBounds(G.bounds, {padding:pad, bearing:0, maxZoom:14}); }catch(e){}
+  if(cam && cam.center){
+    const o = {center:cam.center, zoom:cam.zoom, bearing:0, pitch:0};
+    if(anim){ o.duration = 1000; m.easeTo(o); } else m.jumpTo(o);
+  } else {
+    m.jumpTo({bearing:0, pitch:0});
+    m.fitBounds(G.bounds, {padding:pad, maxZoom:14, duration:anim ? 1000 : 0});
+  }
+}
+function glDeclutter(){
+  if(!G || !G.ready) return;
+  const m = G.map, kept = [], box = $('rtGl'), W = box.clientWidth, H = box.clientHeight;
+  G.mks.forEach(x=>{
+    const p = m.project([x.r.p.lon, x.r.p.lat]);
+    const b = {x0:p.x-50, x1:p.x+50, y0:p.y-44, y1:p.y-4};
+    const out = p.x < -60 || p.x > W + 60 || p.y < -10 || p.y > H + 50;
+    const hit = out || kept.some(k=>b.x0 < k.x1 && b.x1 > k.x0 && b.y0 < k.y1 && b.y1 > k.y0);
+    x.el.style.visibility = hit ? 'hidden' : '';
+    if(!hit) kept.push(b);
+  });
+}
+function glPop(i){
+  if(!G) return;
+  if(G.popup){ try{ G.popup.remove(); }catch(e){} G.popup = null; }
+  const r = G.rows && G.rows[i];
+  if(!r) return;
+  G.popup = new maplibregl.Popup({closeButton:false, closeOnClick:false, offset:46, maxWidth:'260px', className:'gl-pop'})
+    .setLngLat([r.p.lon, r.p.lat]).setHTML(rtPopHtml(r, G.rows.length-1)).addTo(G.map);
+}
+function glLayers(){
+  const m = G.map, empty = {type:'FeatureCollection', features:[]};
+  const sym = (m.getStyle().layers || []).find(l=>l.type==='symbol');
+  const before = sym ? sym.id : undefined;
+  m.addSource('rt-all', {type:'geojson', data:empty});
+  m.addSource('rt-seg', {type:'geojson', data:empty});
+  m.addSource('rt-pts', {type:'geojson', data:empty});
+  m.addLayer({id:'rt-casing', type:'line', source:'rt-all', layout:{'line-join':'round', 'line-cap':'round'}, paint:{'line-color':'#06101f', 'line-opacity':.9, 'line-width':['interpolate', ['linear'], ['zoom'], 5, 7, 10, 11, 16, 20]}}, before);
+  m.addLayer({id:'rt-line', type:'line', source:'rt-seg', layout:{'line-join':'round', 'line-cap':'round'}, paint:{'line-color':['get', 'c'], 'line-width':['interpolate', ['linear'], ['zoom'], 5, 4, 10, 7, 16, 13]}}, before);
+  m.addLayer({id:'rt-dots', type:'circle', source:'rt-pts', paint:{'circle-color':['get', 'c'], 'circle-radius':['case', ['==', ['get', 'e'], 1], 7, 4.5], 'circle-stroke-color':['case', ['==', ['get', 'e'], 1], '#ffffff', '#06101f'], 'circle-stroke-width':['case', ['==', ['get', 'e'], 1], 3, 2]}});
+}
+function glUpdate(rows){
+  const m = G.map, R = rtRoute, last = rows.length-1;
+  const line = pts => ({type:'Feature', properties:{}, geometry:{type:'LineString', coordinates:pts.map(q=>[q[1], q[0]])}});
+  m.getSource('rt-all').setData(line(R.path));
+  m.getSource('rt-seg').setData({type:'FeatureCollection', features:rtSegs(rows).map(g=>{ const f = line(g.p); f.properties = {c:g.c}; return f; })});
+  m.getSource('rt-pts').setData({type:'FeatureCollection', features:rows.map(r=>({type:'Feature', properties:{c:RT_COL[rtState(r)], e:(r.i===0 || r.i===last) ? 1 : 0}, geometry:{type:'Point', coordinates:[r.p.lon, r.p.lat]}}))});
+  G.mks.forEach(x=>x.mk.remove());
+  G.mks = [];
+  glPop(-1);
+  rtOrder(rows).forEach(r=>{
+    const el = document.createElement('div');
+    el.className = 'gl-mk';
+    el.innerHTML = `<div class="rt-mk" style="--c:${RT_COL[rtState(r)]}">${wxSvg(r.w.code, r.w.isDay)}<b>${tStr(r.w.temp)}°</b><small>${hmTxt(r.ms)}</small></div>`;
+    el.addEventListener('click', e=>{
+      e.stopPropagation();
+      buzz();
+      if(!rtFullOn){ rtSetFull(true); setTimeout(()=>glPop(r.i), 450); }
+      else glPop(r.i);
+    });
+    const mk = new maplibregl.Marker({element:el}).setLngLat([r.p.lon, r.p.lat]).addTo(m);
+    G.mks.push({mk, el, r});
+  });
+  G.rows = rows;
+  G.bounds = glBounds(R.path);
+  glFit(false);
+  glDeclutter();
+}
+function glDraw(rows, style){
+  if(!G){
+    const box = $('rtGl');
+    box.hidden = false;
+    const map = new maplibregl.Map({container:box, style, bounds:glBounds(rtRoute.path), fitBoundsOptions:{padding:glPad()}, attributionControl:false,
+      dragPan:false, dragRotate:false, scrollZoom:false, boxZoom:false, doubleClickZoom:false, touchZoomRotate:false, touchPitch:false, keyboard:false,
+      pitchWithRotate:false, maxPitch:65, fadeDuration:150});
+    G = {map, ready:false, mks:[], rows:null, pending:null, bounds:null, popup:null, play:null};
+    map.addControl(new maplibregl.AttributionControl({compact:true}), 'bottom-left');
+    map.on('load', ()=>{
+      if(!G || G.map!==map) return;
+      try{ glLayers(); }catch(e){ console.error(e); }
+      G.ready = true;
+      $('rtLeafWrap').classList.remove('wait');
+      if(G.pending){ const p = G.pending; G.pending = null; glUpdate(p); }
+    });
+    map.on('moveend', glDeclutter);
+    map.on('click', e=>{
+      const t = e && e.originalEvent && e.originalEvent.target;
+      if(t && t.closest && t.closest('.gl-mk')) return;
+      if(!rtFullOn){ buzz(); rtSetFull(true); }
+      else glPop(-1);
+    });
+    const stopIt = ()=>{ if(G && G.play) glStop(false); };
+    map.on('touchstart', stopIt);
+    map.on('mousedown', stopIt);
+    map.on('error', e=>console.warn('Karte:', e && e.error && e.error.message));
+  }
+  if(G.ready) glUpdate(rows); else G.pending = rows;
+}
+function glDestroy(){
+  if(G){ try{ G.map.remove(); }catch(e){} }
+  G = null;
+  $('rtGl').hidden = true;
+}
+function glSetFull(on){
+  if(!G) return;
+  const m = G.map;
+  ['dragPan', 'touchZoomRotate', 'doubleClickZoom', 'touchPitch', 'dragRotate'].forEach(k=>{ try{ if(on) m[k].enable(); else m[k].disable(); }catch(e){} });
+  $('glCtrl').hidden = !on;
+  $('glPlay').hidden = !on || RM;
+  if(!on){ glStop(false); glPop(-1); }
+  setTimeout(()=>{ if(!G) return; m.resize(); glFit(on && !RM); }, 70);
+}
+/* Fahrt ansehen: Kamera folgt der Strecke wie im Navi */
+function glBrg(a1, o1, a2, o2){
+  const r = Math.PI/180, y = Math.sin((o2-o1)*r)*Math.cos(a2*r), x = Math.cos(a1*r)*Math.sin(a2*r) - Math.sin(a1*r)*Math.cos(a2*r)*Math.cos((o2-o1)*r);
+  return Math.atan2(y, x)/r;
+}
+function glAt(d, k){
+  const P = rtRoute.path, PD = rtRoute.pathD;
+  while(k < PD.length-2 && PD[k+1] < d) k++;
+  const a = PD[k], b = PD[k+1], f = b > a ? Math.max(0, Math.min(1, (d-a)/(b-a))) : 0;
+  return {lat:P[k][0] + (P[k+1][0]-P[k][0])*f, lon:P[k][1] + (P[k+1][1]-P[k][1])*f, k};
+}
+function glInfo(d){
+  const S = G.play, rows = G.rows, sc = S.sc;
+  let i = 0;
+  while(i < rows.length-1 && rows[i+1].p.d*sc <= d) i++;
+  const a = rows[i], b = rows[Math.min(i+1, rows.length-1)];
+  const f = b!==a && b.p.d > a.p.d ? Math.max(0, Math.min(1, (d/sc - a.p.d)/(b.p.d - a.p.d))) : 0;
+  const ms = rtRes.depMs + (a.p.t + (b.p.t - a.p.t)*f)*1000;
+  const n = f < .5 ? a : b;
+  const key = n.i + '|' + Math.floor(ms/60000);
+  if(key===S.key) return;
+  S.key = key;
+  const nm = rtPlaceName(n.i, rows.length-1), w = n.w;
+  $('glInfo').innerHTML = `<span class="gi-ico">${wxSvg(w.code, w.isDay)}</span><span class="gi-t"><b>${hmTxt(ms)} Uhr · ${tStr(w.temp)}°</b><small>${esc(nm.wait ? 'Unterwegs' : nm.txt)} · ${Math.round(d/G.play.tot*rtRoute.dist/1000)} km${w.prob>=20 ? ' · Regen '+Math.round(w.prob)+' %' : ''}</small></span>`;
+}
+function glPlay(){
+  if(!G || !G.ready || !G.rows || !rtRes || RM) return;
+  if(G.play){ glStop(true); return; }
+  glPop(-1);
+  const R = rtRoute, PD = R.pathD, total = PD[PD.length-1], rows = G.rows;
+  if(!(total > 0)) return;
+  const el = document.createElement('div');
+  el.className = 'gl-car';
+  const car = new maplibregl.Marker({element:el}).setLngLat([R.path[0][1], R.path[0][0]]).addTo(G.map);
+  const zoom = Math.max(9.5, Math.min(13.5, 13 - Math.log(total/30000)/Math.LN2));
+  const S = G.play = {tot:total, car, t0:0, dur:Math.max(12000, Math.min(26000, total/1000*60)), k:0, brg:null, raf:0, to:0, key:'', zoom, sc:rows[rows.length-1].p.d > 0 ? total/rows[rows.length-1].p.d : 1, look:Math.max(1200, total*0.02)};
+  $('glPlay').innerHTML = `${ui('x')}<span>Stopp</span>`;
+  $('glInfo').hidden = false;
+  glInfo(0);
+  const s0 = glAt(0, 0), a0 = glAt(S.look, 0);
+  S.brg = glBrg(s0.lat, s0.lon, a0.lat, a0.lon);
+  G.map.easeTo({center:[s0.lon, s0.lat], zoom, pitch:58, bearing:S.brg, duration:1400});
+  const step = ts => {
+    if(!G || G.play!==S) return;
+    if(!S.t0) S.t0 = ts;
+    const f = Math.min(1, (ts - S.t0)/S.dur), d = total * (f*f*(3 - 2*f));
+    const c = glAt(d, S.k);
+    S.k = c.k;
+    const ah = glAt(Math.min(total, d + S.look), c.k);
+    if(ah.lat!==c.lat || ah.lon!==c.lon){
+      const br = glBrg(c.lat, c.lon, ah.lat, ah.lon);
+      S.brg += ((((br - S.brg) % 360) + 540) % 360 - 180) * 0.06;
+    }
+    G.map.jumpTo({center:[c.lon, c.lat], bearing:S.brg, pitch:58, zoom:S.zoom});
+    car.setLngLat([c.lon, c.lat]);
+    glInfo(d);
+    if(f >= 1){ S.to = setTimeout(()=>{ if(G && G.play===S) glStop(true); }, 900); return; }
+    S.raf = requestAnimationFrame(step);
+  };
+  S.to = setTimeout(()=>{ if(G && G.play===S) S.raf = requestAnimationFrame(step); }, 1450);
+}
+function glStop(back){
+  const S = G && G.play;
+  if(!S) return;
+  G.play = null;
+  cancelAnimationFrame(S.raf);
+  clearTimeout(S.to);
+  try{ S.car.remove(); }catch(e){}
+  $('glInfo').hidden = true;
+  $('glPlay').innerHTML = `${ui('play')}<span>Fahrt ansehen</span>`;
+  if(back && rtFullOn) glFit(true);
+}
+$('glPlay').addEventListener('click', e=>{ e.stopPropagation(); buzz(); glPlay(); });
+$('glCtrl').addEventListener('click', e=>{
+  const b = e.target.closest('[data-a]');
+  if(!b || !G || !G.ready) return;
+  e.stopPropagation();
+  buzz();
+  const a = b.getAttribute('data-a');
+  if(G.play) glStop(false);
+  if(a==='in') G.map.zoomIn();
+  else if(a==='out') G.map.zoomOut();
+  else glFit(true);
+});
+
+/* ---- Karte anzeigen: Navi-Karte, sonst einfache Kachelkarte ---- */
+function rtDrawLeaf(rows){
+  const R = rtRoute;
+  if(!R || !R.path || !R.pathD || R.path.length < 2) return;
+  const seq = ++rtMapSeq, wrap = $('rtLeafWrap');
+  wrap.hidden = false;
+  $('rtMapCard').classList.add('leaf');
+  if(rtMapMode==='gl' && G){ try{ glDraw(rows, null); return; }catch(e){ console.error(e); glDestroy(); rtMapMode = 'tm'; } }
+  if(rtMapMode==='tm'){ tmShow(rows); return; }
+  wrap.classList.add('wait');
+  setTimeout(()=>{ if(seq===rtMapSeq) wrap.classList.remove('wait'); }, 15000);
+  loadGL().then(style=>{
+    if(seq!==rtMapSeq || !rtRes || rtRes.rows!==rows) return;
+    if(style){
+      try{ rtMapMode = 'gl'; $('rtLeaf').hidden = true; glDraw(rows, style); return; }
+      catch(e){ console.error(e); glDestroy(); }
+    }
+    rtMapMode = 'tm';
+    tmShow(rows);
+  });
+}
+function tmShow(rows){
+  const wrap = $('rtLeafWrap');
+  wrap.classList.remove('wait');
+  $('rtGl').hidden = true;
+  $('rtLeaf').hidden = false;
+  try{ tmDraw(rows); }
+  catch(e){ console.error(e); wrap.hidden = true; $('rtMapCard').classList.remove('leaf'); }
+}
+function rtMapRefresh(fit){
+  if(rtMapMode==='gl' && G){ try{ G.map.resize(); if(G.ready && !G.play){ if(fit) glFit(false); glDeclutter(); } }catch(e){} }
+  else if(rtLeaf){ if(fit || rtLeaf.needFit) tmFit(); else tmRender(); }
 }
 function rtSetFull(on){
-if(!rtLeaf) return;
-on = !!on;
-if(on===rtLeaf.full) return;
-const S = rtLeaf, wrap = $('rtLeafWrap');
-S.full = on; S.ptr = {}; S.g = null; S.popI = -1;
-if(on){ S.home = wrap.parentNode; S.next = wrap.nextSibling; document.body.appendChild(wrap); }
-else if(S.home){ S.home.insertBefore(wrap, S.next); }
-wrap.classList.toggle('full', on);
-document.body.classList.toggle('map-full', on);
-$('rtFull').innerHTML = ui(on ? 'x' : 'expand');
-$('rtFull').setAttribute('aria-label', on ? 'Karte schließen' : 'Karte vergrößern');
-setTimeout(()=>{ if(rtLeaf) tmFit(); }, 60);
+  const wrap = $('rtLeafWrap');
+  on = !!on;
+  if(on===rtFullOn || (on && wrap.hidden)) return;
+  rtFullOn = on;
+  if(on){ rtHome = wrap.parentNode; rtNext = wrap.nextSibling; document.body.appendChild(wrap); }
+  else if(rtHome){ rtHome.insertBefore(wrap, rtNext); }
+  wrap.classList.toggle('full', on);
+  document.body.classList.toggle('map-full', on);
+  $('rtFull').innerHTML = ui(on ? 'x' : 'expand');
+  $('rtFull').setAttribute('aria-label', on ? 'Karte schließen' : 'Karte vergrößern');
+  if(rtMapMode==='gl') glSetFull(on);
+  else if(rtLeaf){
+    const S = rtLeaf;
+    S.full = on; S.ptr = {}; S.g = null; S.popI = -1;
+    setTimeout(()=>{ if(rtLeaf) tmFit(); }, 60);
+  }
 }
-$('rtFull').addEventListener('click', e=>{ e.stopPropagation(); buzz(); rtSetFull(!(rtLeaf && rtLeaf.full)); });
+$('rtFull').addEventListener('click', e=>{ e.stopPropagation(); buzz(); rtSetFull(!rtFullOn); });
 async function rtFetchNames(){
 const R = rtRoute;
 if(!R) return;
@@ -3138,7 +3453,7 @@ reset();
 document.addEventListener('touchcancel', reset, {passive:true});
 })();
 let resizeTimer;
-function onResize(){ fxResize(); renderActiveChart(false); updateHourFade(); if(page==='hist') drawHistChart(); if(rtLeaf && page==='route') tmFit(); }
+function onResize(){ fxResize(); renderActiveChart(false); updateHourFade(); if(page==='hist') drawHistChart(); if(rtMapMode && page==='route') rtMapRefresh(true); }
 function scheduleResize(){ clearTimeout(resizeTimer); resizeTimer = setTimeout(onResize, 200); }
 window.addEventListener('resize', scheduleResize);
 window.addEventListener('orientationchange', ()=>setTimeout(onResize, 350));
