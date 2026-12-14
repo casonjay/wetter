@@ -150,7 +150,7 @@ body.is-night.cloudy .moon{opacity:.3}
 .setup-msg.err{color:#fca5a5}
 .recent{margin-top:16px;text-align:left}
 .recent-label{margin:0 4px;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--txt3)}
-.mini-bar{position:fixed;left:0;right:0;top:max(calc(var(--sat) + 8px),60px);z-index:110;display:flex;justify-content:center;padding:0 max(16px,var(--sar)) 0 max(16px,var(--sal));pointer-events:none;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .3s ease,transform .45s var(--ease),visibility 0s linear .45s}
+.mini-bar{position:fixed;left:0;right:0;top:max(calc(var(--sat) + 20px),74px);z-index:110;display:flex;justify-content:center;padding:0 max(16px,var(--sar)) 0 max(16px,var(--sal));pointer-events:none;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .3s ease,transform .45s var(--ease),visibility 0s linear .45s}
 .mini-bar.show{opacity:1;visibility:visible;transform:none;transition:opacity .3s ease,transform .45s var(--ease),visibility 0s}
 .mini-in{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;max-width:100%;height:46px;padding:0 18px 0 9px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(18,24,36,.94);box-shadow:0 10px 28px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);color:#fff;font-size:16px;font-weight:700;cursor:pointer;transition:transform .15s ease}
 .mini-in:active{transform:scale(.96)}
@@ -297,8 +297,16 @@ body.is-loading main{opacity:.75}
 .moon-row .w-val{margin-top:0}
 .moon-big{width:46px;height:46px;flex-shrink:0;filter:drop-shadow(0 0 10px rgba(199,210,254,.3))}
 .sun-dial{display:block;width:100%;max-width:300px;height:auto;margin:4px auto 0;overflow:visible}
-.sd-lbl{font-size:11.5px;font-weight:600;fill:rgba(248,250,252,.55);font-family:inherit;font-variant-numeric:tabular-nums}
-.sd-lbl tspan{fill:#fff;font-weight:700}
+.sk-lbl{font-size:10.5px;font-weight:600;fill:rgba(248,250,252,.5);font-family:inherit}
+.sk-dir{font-size:12px;font-weight:700;fill:rgba(248,250,252,.75);font-family:inherit}
+.sky-st{animation:fadeIn .8s ease both}
+.sky-pos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.sky-it{display:flex;align-items:center;gap:10px;min-width:0;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.06)}
+.sky-ic{width:28px;height:28px;flex-shrink:0}
+.sky-ic svg{display:block;width:100%;height:100%}
+.sky-tx{min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.sky-tx b{font-size:14.5px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sky-tx small{font-size:12.5px;color:var(--txt2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sd-sun{transform-box:fill-box;transform-origin:center;animation:sunPulse 4s ease-in-out infinite}
 .sun-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;font-size:14px;color:var(--txt2)}
 .sun-row>span{display:inline-flex;align-items:center;gap:6px}
@@ -703,12 +711,8 @@ body.map-full{overflow:hidden}
 <div class="widget wide reveal" data-w="sun">
 <div class="w-label"><span data-ui="sunrise"></span>Sonne und Mond</div>
 <div class="w-sub" id="sunSub">–</div>
-<svg class="sun-dial wx-anim" viewBox="0 0 300 238" aria-hidden="true">
-<g id="sunStatic" />
-<path id="sunDone" d="" fill="none" stroke="url(#gSunArc)" stroke-width="4" stroke-linecap="round" />
-<path id="moonDone" d="" fill="none" stroke="#818cf8" stroke-width="4" stroke-linecap="round" />
-<g id="sunMk" transform="translate(64 118)"><g id="mkSun"><circle r="19" fill="url(#gHalo)" /><g class="sd-sun"><circle r="9" fill="url(#gSun)" stroke="#fff" stroke-width="2" /></g></g><g id="mkMoon" style="display:none"><circle r="22" fill="url(#gMoonHalo)" /><g id="mkMoonFace" transform="translate(-15.6 -15.6) scale(1.3)" /></g></g>
-</svg>
+<svg class="sun-dial wx-anim" viewBox="0 0 300 232" aria-hidden="true"><g id="skyStatic" class="sky-st" /><g id="skyPaths" class="sky-st" /><g id="skyMoon" /><g id="skySun" /></svg>
+<div class="sky-pos"><div class="sky-it"><span class="sky-ic" id="skySunIc"></span><span class="sky-tx"><b id="skySunAlt">–</b><small id="skySunDir">Sonne</small></span></div><div class="sky-it"><span class="sky-ic" id="skyMoonIc"></span><span class="sky-tx"><b id="skyMoonAlt">–</b><small id="skyMoonDir">Mond</small></span></div></div>
 <div class="sun-row">
 <span><span data-ui="sunrise"></span><b id="sunriseVal">--:--</b></span>
 <span class="daylen" id="daylen">–</span>
@@ -1929,61 +1933,107 @@ s += `<line x1="${(60+r1*Math.cos(a)).toFixed(1)}" y1="${(60-r1*Math.sin(a)).toF
 }
 g.innerHTML = s;
 }
-/* Sonne und Mond: 24-Stunden-Kreis, oben Tag, unten Nacht */
-const SD = {cx:150, cy:118, r:86};
-function sdPt(p){ return [SD.cx + SD.r*Math.sin(p), SD.cy - SD.r*Math.cos(p)]; }
-function sdArc(p1, p2){
-  if(!(p2 - p1 > 0.003)) return '';
-  if(p2 - p1 > Math.PI*1.98) return sdArc(p1, p1 + Math.PI) + sdArc(p1 + Math.PI, p2);
-  const a = sdPt(p1), b = sdPt(p2);
-  return `M${a[0].toFixed(1)} ${a[1].toFixed(1)}A${SD.r} ${SD.r} 0 ${p2 - p1 > Math.PI ? 1 : 0} 1 ${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
+/* Sonne und Mond am Himmel: echte Höhe und Richtung, Blick nach Süden */
+const SK = {cx:150, cy:110, r:92}, RAD = Math.PI/180;
+const DIRS = ['Norden','Nordosten','Osten','Südosten','Süden','Südwesten','Westen','Nordwesten'];
+let skyKey = '', skySeq = 0;
+function astroDays(ms){ return ms/864e5 - 0.5 + 2440588 - 2451545; }
+function astroEq(l, b){
+  const e = RAD*23.4397;
+  return {ra:Math.atan2(Math.sin(l)*Math.cos(e) - Math.tan(b)*Math.sin(e), Math.cos(l)), dec:Math.asin(Math.sin(b)*Math.cos(e) + Math.cos(b)*Math.sin(e)*Math.sin(l))};
 }
-function sdDay(df){ return Math.max(0.03, Math.min(0.97, Number(df)||0.5)); }
-function drawSunDial(df){
-  df = sdDay(df);
-  const {cx, cy, r} = SD, th = Math.PI*df, yh = cy - r*Math.cos(th), xs = r*Math.sin(th), xl = cx - xs, xr = cx + xs;
+function astroHor(c, d, lat, lon){
+  const H = RAD*(280.16 + 360.9856235*d) + RAD*lon - c.ra, phi = RAD*lat;
+  const h = Math.asin(Math.sin(phi)*Math.sin(c.dec) + Math.cos(phi)*Math.cos(c.dec)*Math.cos(H));
+  const h0 = Math.max(h, 0);
+  /* az: von Süden gemessen, nach Westen positiv; Höhe mit Lichtbrechung */
+  return {alt:h + 0.0002967/Math.tan(h0 + 0.00312536/(h0 + 0.08901179)), az:Math.atan2(Math.sin(H), Math.cos(H)*Math.sin(phi) - Math.tan(c.dec)*Math.cos(phi))};
+}
+function sunPos(ms, lat, lon){
+  const d = astroDays(ms), M = RAD*(357.5291 + 0.98560028*d);
+  const L = M + RAD*(1.9148*Math.sin(M) + 0.02*Math.sin(2*M) + 0.0003*Math.sin(3*M)) + RAD*102.9372 + Math.PI;
+  return astroHor(astroEq(L, 0), d, lat, lon);
+}
+function moonPos(ms, lat, lon){
+  const d = astroDays(ms), L = RAD*(218.316 + 13.176396*d), M = RAD*(134.963 + 13.064993*d), F = RAD*(93.272 + 13.229350*d);
+  return astroHor(astroEq(L + RAD*6.289*Math.sin(M), RAD*5.128*Math.sin(F)), d, lat, lon);
+}
+function skyXY(p){ return [SK.cx + SK.r*Math.sin(p.az)*Math.cos(p.alt), SK.cy - SK.r*Math.sin(p.alt)]; }
+function skyDir(p){ const a = ((p.az/RAD + 180) % 360 + 360) % 360; return DIRS[Math.round(a/45) % 8]; }
+function skyAltTxt(p){
+  const a = Math.round(p.alt/RAD);
+  return a > 0 ? `${a}° hoch` : a < 0 ? `${-a}° unter Horizont` : 'am Horizont';
+}
+function skyPath(fn, now, lat, lon){
+  const pts = [];
+  for(let m=-720; m<=720; m+=10) pts.push(fn(now + m*60000, lat, lon));
   const f = v => v.toFixed(1);
-  let h = `<path d="M${f(xl)} ${f(yh)}A${r} ${r} 0 ${df > .5 ? 1 : 0} 1 ${f(xr)} ${f(yh)}Z" fill="url(#gDayArea)"/>`;
-  h += `<path d="M${f(xr)} ${f(yh)}A${r} ${r} 0 ${df < .5 ? 1 : 0} 1 ${f(xl)} ${f(yh)}Z" fill="url(#gNightArea)"/>`;
-  h += `<path d="${sdArc(-th, th)}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>`;
-  h += `<path d="${sdArc(th, 2*Math.PI - th)}" fill="none" stroke="rgba(129,140,248,.4)" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>`;
-  /* Sterne im Nachtbereich */
-  const nh = cy + r - yh;
-  [[-.5,.42,3.2,0],[.38,.3,2.4,-1.1],[.05,.68,2.8,-.6],[-.15,.25,2,-1.7],[.62,.62,2.2,-2.2]].forEach(st=>{
-    const y = yh + nh*st[1], hw = Math.sqrt(Math.max(0, r*r - (y-cy)*(y-cy)));
-    if(nh > 18 && hw > 14) h += wxStar(Math.round(cx + st[0]*(hw - 8)), Math.round(y), st[2], st[3]);
+  let all = '', up = '', prevUp = false;
+  pts.forEach((p,i)=>{
+    const q = skyXY(p), isUp = p.alt > 0;
+    all += (i ? 'L' : 'M') + f(q[0]) + ' ' + f(q[1]);
+    if(isUp) up += (prevUp ? 'L' : 'M') + f(q[0]) + ' ' + f(q[1]);
+    prevUp = isUp;
   });
-  h += `<line x1="${cx - r - 24}" y1="${f(yh)}" x2="${cx + r + 24}" y2="${f(yh)}" stroke="rgba(255,255,255,.28)" stroke-width="1.2"/>`;
-  h += `<circle cx="${f(xl)}" cy="${f(yh)}" r="3.2" fill="#fb923c"/><circle cx="${f(xr)}" cy="${f(yh)}" r="3.2" fill="#fb923c"/>`;
-  if(W && W.sunNoon) h += `<text class="sd-lbl" x="${cx}" y="${cy - r - 12}" text-anchor="middle">Höchststand <tspan>${W.sunNoon}</tspan></text>`;
-  if(W && W.sunMid) h += `<text class="sd-lbl" x="${cx}" y="${cy + r + 28}" text-anchor="middle">Tiefststand <tspan>${W.sunMid}</tspan></text>`;
-  $('sunStatic').innerHTML = h;
-  $('mkMoonFace').innerHTML = W && W.moonP!=null ? moonPhaseSvg(W.moonP, W.moonIl) : '';
+  return {all, up};
 }
-function setSunMarker(u, df){
-  df = sdDay(df);
-  u = Math.max(0, Math.min(1, Number(u)||0));
-  const th = Math.PI*df, p = -th + 2*Math.PI*u, pt = sdPt(p), day = u <= df;
-  $('sunDone').setAttribute('d', sdArc(-th, Math.min(p, th)));
-  $('moonDone').setAttribute('d', p > th ? sdArc(th, p) : '');
-  $('sunMk').setAttribute('transform', `translate(${pt[0].toFixed(1)} ${pt[1].toFixed(1)})`);
-  $('mkSun').style.display = day ? '' : 'none';
-  $('mkMoon').style.display = day ? 'none' : '';
+function skyMarkSun(p){
+  const q = skyXY(p), up = p.alt > 0;
+  return `<g transform="translate(${q[0].toFixed(1)} ${q[1].toFixed(1)})" opacity="${up ? 1 : .45}">${up ? '<circle r="19" fill="url(#gHalo)"/>' : ''}<g class="sd-sun"><circle r="9" fill="url(#gSun)" stroke="#fff" stroke-width="2"/></g></g>`;
 }
-function animateSun(to, df){
-  drawSunDial(df);
-  let from = sunFrac==null ? 0 : sunFrac;
-  if(to < from) from = 0;
-  sunFrac = to;
-  if(RM || from===to){ setSunMarker(to, df); return; }
-  const t0 = performance.now(), dur = 1800;
-  const step = t => {
-    const p = Math.min(1, (t-t0)/dur), e = 1-Math.pow(1-p,3);
-    setSunMarker(from+(to-from)*e, df);
-    if(p<1) requestAnimationFrame(step);
+function skyMarkMoon(p, mi){
+  const q = skyXY(p), up = p.alt > 0;
+  return `<g transform="translate(${q[0].toFixed(1)} ${q[1].toFixed(1)})" opacity="${up ? 1 : .45}">${up ? '<circle r="18" fill="url(#gMoonHalo)"/>' : ''}<g transform="translate(-13.2 -13.2) scale(1.1)">${moonPhaseSvg(mi.p, mi.illum)}</g></g>`;
+}
+function skyStatic(sunAltDeg){
+  const {cx, cy, r} = SK, f = v => v.toFixed(1);
+  const sky = sunAltDeg > 6 ? ['#38bdf8', .34, '#7dd3fc', .12] : sunAltDeg > -6 ? ['#6366f1', .34, '#fb923c', .34] : ['#1e1b4b', .7, '#3730a3', .3];
+  let h = `<defs><linearGradient id="gSkyUp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}" stop-opacity="${sky[1]}"/><stop offset="1" stop-color="${sky[2]}" stop-opacity="${sky[3]}"/></linearGradient><linearGradient id="gSkyDown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#020617" stop-opacity=".6"/><stop offset="1" stop-color="#020617" stop-opacity=".2"/></linearGradient><clipPath id="skyClip"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath></defs>`;
+  h += `<g clip-path="url(#skyClip)"><rect x="${cx - r}" y="${cy - r}" width="${2*r}" height="${r}" fill="url(#gSkyUp)"/><rect x="${cx - r}" y="${cy}" width="${2*r}" height="${r}" fill="url(#gSkyDown)"/>`;
+  if(sunAltDeg <= -6) [[-50,-62,3,0],[40,-70,2.4,-1.1],[8,-30,2.8,-.6],[-22,-78,2,-1.7],[62,-26,2.2,-2.2],[-66,-22,2,-.3]].forEach(s=>{ h += wxStar(cx + s[0], cy + s[1], s[2], s[3]); });
+  [30, 60].forEach(a=>{
+    const y = cy - r*Math.sin(a*RAD), hw = r*Math.cos(a*RAD);
+    h += `<line x1="${f(cx - hw)}" y1="${f(y)}" x2="${f(cx + hw)}" y2="${f(y)}" stroke="rgba(255,255,255,.12)" stroke-dasharray="2 5"/><text class="sk-lbl" x="${f(cx - hw + 8)}" y="${f(y - 4)}">${a}°</text>`;
+  });
+  h += `</g><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.18)"/>`;
+  h += `<line x1="${cx - r - 12}" y1="${cy}" x2="${cx + r + 12}" y2="${cy}" stroke="rgba(255,255,255,.45)" stroke-width="1.4"/>`;
+  h += `<text class="sk-lbl" x="${cx + r - 8}" y="${cy - 6}" text-anchor="end">Horizont</text>`;
+  h += `<text class="sk-dir" x="${cx - r - 18}" y="${cy + 4}" text-anchor="end">Osten</text><text class="sk-dir" x="${cx + r + 18}" y="${cy + 4}">Westen</text>`;
+  h += `<text class="sk-lbl" x="${cx}" y="${cy + r + 20}" text-anchor="middle">Blick nach Süden</text>`;
+  return h;
+}
+function drawSky(anim){
+  if(!place || !$('skyStatic')) return;
+  const lat = +place.lat, lon = +place.lon, now = Date.now(), mi = moonInfo(new Date(now));
+  if(!isFinite(lat) || !isFinite(lon)) return;
+  const sp = sunPos(now, lat, lon), mp = moonPos(now, lat, lon);
+  $('skyStatic').innerHTML = skyStatic(sp.alt/RAD);
+  const ps = skyPath(sunPos, now, lat, lon), pm = skyPath(moonPos, now, lat, lon);
+  $('skyPaths').innerHTML =
+    `<path d="${pm.all}" fill="none" stroke="rgba(165,180,252,.28)" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round"/>` +
+    `<path d="${pm.up}" fill="none" stroke="rgba(165,180,252,.75)" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>` +
+    `<path d="${ps.all}" fill="none" stroke="rgba(251,191,36,.28)" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round"/>` +
+    `<path d="${ps.up}" fill="none" stroke="rgba(251,191,36,.85)" stroke-width="2.2" stroke-dasharray="2 5" stroke-linecap="round"/>`;
+  $('skySunIc').innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="url(#gHalo)"/><circle cx="12" cy="12" r="6.5" fill="url(#gSun)"/></svg>';
+  $('skyMoonIc').innerHTML = `<svg viewBox="0 0 24 24">${moonPhaseSvg(mi.p, mi.illum)}</svg>`;
+  $('skySunAlt').textContent = skyAltTxt(sp); $('skySunDir').textContent = skyDir(sp);
+  $('skyMoonAlt').textContent = skyAltTxt(mp); $('skyMoonDir').textContent = skyDir(mp);
+  const seq = ++skySeq;
+  if(!anim || RM){ $('skySun').innerHTML = skyMarkSun(sp); $('skyMoon').innerHTML = skyMarkMoon(mp, mi); return; }
+  /* Einflug: Sonne und Mond laufen die letzten 3 Stunden ihrer Bahn nach */
+  const back = 3*3600e3, dur = 1700;
+  let t0 = 0;
+  const step = ts => {
+    if(seq!==skySeq) return;
+    if(!t0) t0 = ts;
+    const p = Math.min(1, (ts - t0)/dur), e = 1 - Math.pow(1 - p, 3), t = now - back*(1 - e);
+    $('skySun').innerHTML = skyMarkSun(sunPos(t, lat, lon));
+    $('skyMoon').innerHTML = skyMarkMoon(moonPos(t, lat, lon), mi);
+    if(p < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
 }
+setInterval(()=>{ if(!document.hidden && page==='weather' && W && place && skyKey) drawSky(false); }, 60000);
 function computeWidgets(cur, d, s){
 const w = {};
 w.feel = cur.apparent_temperature;
@@ -2032,27 +2082,17 @@ $('moonName').textContent = mi.name;
 const sr = (d.daily.sunrise||[])[0], ss = (d.daily.sunset||[])[0];
 $('sunriseVal').textContent = sr ? sr.slice(11,16) : '--:--';
 $('sunsetVal').textContent = ss ? ss.slice(11,16) : '--:--';
-w.moonP = mi.p; w.moonIl = mi.illum;
-w.sunNoon = ''; w.sunMid = '';
-const hm = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return `${pad2(Math.floor(m/60))}:${pad2(m%60)}`; };
 const dur = m => { m = Math.max(0, Math.round(m)); const h = Math.floor(m/60); return h ? `${h} h ${m%60} min` : `${m} min`; };
 if(sr && ss && parseHM(ss)>parseHM(sr)){
-const a = parseHM(sr), b = parseHM(ss), now = nowMinutesInTz(), len = b-a, df = len/1440;
-w.sunDay = df;
+const a = parseHM(sr), b = parseHM(ss), now = nowMinutesInTz(), len = b-a;
 if(now>=a && now<=b){
-w.sunFrac = df * (now-a)/len;
 $('sunSub').textContent = `Noch ${dur(b-now)} Tageslicht`;
 } else {
-const since = now>b ? now-b : now+1440-b;
-w.sunFrac = df + (1-df) * since/(1440-len);
 $('sunSub').textContent = `Sonnenaufgang in ${dur(now<a ? a-now : a+1440-now)}`;
 }
-w.sunNoon = hm((a+b)/2); w.sunMid = hm((a+b)/2 + 720);
 $('daylen').textContent = `${Math.floor(len/60)} h ${len%60} min`;
 } else {
 const up = cur.is_day!==0;
-w.sunDay = up ? 0.97 : 0.03;
-w.sunFrac = up ? 0.485 : 0.515;
 $('sunSub').textContent = up ? 'Die Sonne geht heute nicht unter' : 'Die Sonne geht heute nicht auf';
 $('daylen').textContent = '–';
 }
@@ -2099,9 +2139,12 @@ break;
 case 'moon':
 animateNum($('moonPct'), W.moon);
 break;
-case 'sun':
-animateSun(W.sunFrac, W.sunDay);
+case 'sun': {
+const k = place ? placeKey(place) : '';
+drawSky(k!==skyKey);
+skyKey = k;
 break;
+}
 }
 }
 function render(data, ts){
@@ -2890,7 +2933,7 @@ return `<div class="tl-row${i===last ? ' end' : ''}" id="rtRow${i}" style="--i:$
 const days = (depMs - Date.now())/864e5;
 const sure = days < 2 ? 'hoch' : days < 5 ? 'mittel' : 'gering';
 const A = R.from, B = R.to;
-$('rtNote').innerHTML = `Fahrzeit ohne Verkehr und Pausen · Wetter alle ${R.iv||15} min · Vorhersage-Sicherheit: <b>${sure}</b><br><a href="https://maps.apple.com/?saddr=${(+A.lat).toFixed(5)},${(+A.lon).toFixed(5)}&daddr=${(+B.lat).toFixed(5)},${(+B.lon).toFixed(5)}&dirflg=d" target="_blank" rel="noopener noreferrer">In Apple Karten öffnen</a> · Strecke: OpenStreetMap · Karte: OpenFreeMap, OpenMapTiles · Wetter: Open-Meteo · Orte: Photon · v10`;
+$('rtNote').innerHTML = `Fahrzeit ohne Verkehr und Pausen · Wetter alle ${R.iv||15} min · Vorhersage-Sicherheit: <b>${sure}</b><br><a href="https://maps.apple.com/?saddr=${(+A.lat).toFixed(5)},${(+A.lon).toFixed(5)}&daddr=${(+B.lat).toFixed(5)},${(+B.lon).toFixed(5)}&dirflg=d" target="_blank" rel="noopener noreferrer">In Apple Karten öffnen</a> · Strecke: OpenStreetMap · Karte: OpenFreeMap, OpenMapTiles · Wetter: Open-Meteo · Orte: Photon · v11`;
 const res = $('rtResult');
 res.hidden = false;
 res.classList.remove('page-in'); void res.offsetWidth; res.classList.add('page-in');
