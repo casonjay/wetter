@@ -190,6 +190,7 @@ body.is-loading main{opacity:.75}
 .hero.in .tip{animation:fadeUp .8s var(--ease) .34s both}
 .card,.widget{position:relative;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.035) 60%,rgba(255,255,255,.05)),rgba(10,14,24,.38);border:1px solid rgba(255,255,255,.08);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);box-shadow:0 20px 40px -18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.1)}
 .card{margin-top:14px;padding:12px 16px 14px}
+.card.list{padding-bottom:4px}
 .card-label,.w-label{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--txt3);white-space:nowrap}
 .card-label{padding-bottom:10px;margin-bottom:6px;border-bottom:1px solid var(--line)}
 .card-label [data-ui],.w-label [data-ui]{font-size:14px}
@@ -218,6 +219,7 @@ body.is-loading main{opacity:.75}
 .card.in .h-curve .lbl{animation:fadeIn .5s ease both;animation-delay:calc(.35s + var(--i,0)*35ms)}
 .card.in .h-curve .area{animation:fadeIn 1.2s ease .2s both}
 .tabs{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:6px;padding:3px;border-radius:14px;background:rgba(118,118,128,.22)}
+#chartCard .tabs,#stTabs{margin-top:12px}
 .tab-ind{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px) / 4);border-radius:11px;background:linear-gradient(180deg,#ffffff,#e9eef5);box-shadow:0 3px 10px rgba(0,0,0,.3);transition:transform .5s var(--ease)}
 .tab{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:0;height:36px;border:none;background:none;color:var(--txt2);font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:color .3s ease}
 .tab.active{color:#111827}
@@ -257,7 +259,8 @@ body.is-loading main{opacity:.75}
 .day:last-child{border-bottom:none}
 .day-head{display:grid;grid-template-columns:52px 32px 46px var(--tw,30px) minmax(30px,1fr) var(--tw,30px) 14px;align-items:center;column-gap:8px;width:100%;min-height:54px;padding:6px 0;background:none;border:none;color:inherit;text-align:left;cursor:pointer;font-size:16px;-webkit-user-select:none;user-select:none;transition:opacity .15s ease}
 .day-head:active{opacity:.6}
-.d-name{font-weight:700;white-space:nowrap}
+.d-name{font-weight:700;white-space:nowrap;line-height:1.2}
+.d-name small{display:block;margin-top:1px;font-size:11.5px;font-weight:600;color:var(--txt3);font-variant-numeric:tabular-nums}
 .d-ico{width:32px;height:32px}
 .d-rain{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.2;font-size:12.5px;font-weight:700;color:var(--rain);white-space:nowrap;font-variant-numeric:tabular-nums}
 .d-rain .dr-p{display:inline-flex;align-items:center;gap:2px}
@@ -390,6 +393,7 @@ body.setup-open .nav,body.typing .nav,body.map-full .nav{opacity:0;pointer-event
 .wm-gl{position:absolute!important;inset:0;background:#0b1020}
 .wm-mk{width:0;height:0;pointer-events:none}
 .wm-pill{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:2px;height:28px;padding:0 8px 0 3px;border-radius:999px;background:rgba(9,13,24,.8);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:12.5px;font-weight:800;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.35);font-variant-numeric:tabular-nums;animation:fadeIn .35s ease both}
+.wm-pill.solo{padding:0 3px}
 .wm-pill .wx{width:22px;height:22px}
 .wm-arr{width:16px;height:16px;margin:0 3px 0 5px;color:#7dd3fc;transition:transform .4s var(--ease)}
 .wm-me{position:relative;width:0;height:0}
@@ -424,14 +428,14 @@ body.setup-open .nav,body.typing .nav,body.map-full .nav{opacity:0;pointer-event
 .link-btn [data-ui]{font-size:13px}
 .hist-load,.hist-err{display:flex;flex-direction:column;align-items:center;gap:14px;padding:14vh 20px 0;text-align:center;color:var(--txt2);font-size:15px;font-weight:600}
 .hist-err button{height:40px;padding:0 18px;border-radius:999px;border:none;background:#fff;color:#0f172a;font-weight:700;cursor:pointer}
-.cmp-txt{font-size:15px;color:var(--txt2);line-height:1.45}
+.cmp-txt{font-size:15px;color:var(--txt2);line-height:1.45;text-wrap:pretty}
 .cmp-txt b{color:#fff}
 .cmp-bar{position:relative;height:8px;margin:18px 0 6px;border-radius:99px}
 .cmp-tick{position:absolute;top:-5px;width:2px;height:18px;margin-left:-1px;border-radius:2px;background:rgba(255,255,255,.9)}
 .cmp-knob{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.45);animation:knobIn 1.3s var(--ease) both}
 @keyframes knobIn{from{left:0;opacity:0}}
 .cmp-scale{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--txt3);font-variant-numeric:tabular-nums}
-.cmp-legend{display:flex;gap:14px;margin-top:8px;font-size:12px;color:var(--txt3)}
+.cmp-legend{display:flex;justify-content:center;gap:14px;margin-top:8px;font-size:12px;color:var(--txt3)}
 .cmp-legend span{display:inline-flex;align-items:center;gap:6px}
 .lg-tick{display:inline-block;width:2px;height:11px;border-radius:2px;background:#fff}
 .lg-knob{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid #fff}
@@ -522,11 +526,12 @@ body.setup-open .nav,body.typing .nav,body.map-full .nav{opacity:0;pointer-event
 .rt-stat small{display:block;font-size:12px;color:var(--txt3);white-space:nowrap}
 .rt-stat b{display:block;margin-top:1px;font-size:15.5px;font-weight:700;letter-spacing:-.1px;font-variant-numeric:tabular-nums}
 .rt-best{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 14px;border-radius:16px;background:rgba(125,211,252,.1);border:1px solid rgba(125,211,252,.28);font-size:14px;line-height:1.4;color:var(--txt2);animation:popIn .6s var(--ease) .3s both}
-.rt-best b{color:#fff}
+.rt-best b{display:block;color:#fff;font-size:15px}
+.rt-best small{display:block;font-size:12px;letter-spacing:-.1px}
 .rt-best .ui{font-size:20px;color:#7dd3fc;flex-shrink:0}
 .rt-best span{flex:1;min-width:0}
-.rt-best button{flex-shrink:0;height:34px;padding:0 14px;border-radius:999px;border:none;background:#fff;color:#0f172a;font-weight:700;cursor:pointer}
-.rt-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:12px;color:var(--txt3)}
+.rt-best button{flex-shrink:0;height:36px;padding:0 12px;border-radius:999px;border:none;background:#fff;color:#0f172a;font-weight:700;cursor:pointer}
+.rt-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px;color:var(--txt3)}
 .rt-legend span{display:inline-flex;align-items:center;gap:6px}
 .rt-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;border:2.5px solid #fff;background:transparent}
 .tl-row{position:relative;display:grid;grid-template-columns:48px 14px minmax(0,1fr) auto;column-gap:10px;align-items:start;padding:10px 2px;border-radius:12px;animation:rowIn .6s var(--ease) both;animation-delay:calc(var(--i,0)*50ms);transition:background .4s ease}
@@ -659,7 +664,7 @@ body.map-full{overflow:hidden}
 .lg-sn{display:inline-block;width:8px;height:12px;border-radius:3px;background:#e2e8f0}
 .lg-su{display:inline-block;width:8px;height:12px;border-radius:3px;background:linear-gradient(180deg,#fde047,#f59e0b)}
 .lg-dl{display:inline-block;width:8px;height:12px;border-radius:3px;background:rgba(253,224,71,.25)}
-.st-custom{margin:2px 0 8px;padding:12px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);animation:fadeUp .4s var(--ease) both}
+.st-custom{margin:2px 0 8px;padding:12px;border-radius:24px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);animation:fadeUp .4s var(--ease) both}
 .st-dates{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
 .st-to{font-size:13px;font-weight:600;color:var(--txt3)}
 .st-dates .rt-dt{height:48px;padding:0 10px}
@@ -671,7 +676,7 @@ body.map-full{overflow:hidden}
 .st-range{margin:-2px 0 2px;font-size:15px;font-weight:700}
 .st-sum{grid-template-columns:repeat(2,minmax(0,1fr))}
 .st-sum .cs b{font-size:19px}
-.st-none{display:flex;align-items:center;justify-content:center;height:200px;color:var(--txt3);font-size:14px;font-weight:600}
+.st-none{display:flex;align-items:center;justify-content:center;height:220px;color:var(--txt3);font-size:14px;font-weight:600}
 .st-wait{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 0;font-size:14px;color:var(--txt2)}
 .spinner.sm{width:20px;height:20px;border-width:2px}
 .sc-row+.sc-row{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
@@ -691,6 +696,7 @@ body.map-full{overflow:hidden}
 .ty small{font-size:12px;color:var(--txt2);white-space:nowrap}
 .ty-note{margin-top:12px;font-size:12px;color:var(--txt3);text-align:center}
 .wk-grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wk-grid2 .cs:last-child:nth-child(odd),.ty:last-child:nth-child(odd){grid-column:1/-1}
 @media(max-width:380px){
 .chips.fit .chip{padding:0 6px;font-size:12.5px;gap:4px}
 .chips.fit .chip [data-ui]{font-size:14px}
@@ -817,12 +823,15 @@ body.map-full{overflow:hidden}
 <div class="card-label"><span data-ui="clock"></span>Stündlich</div>
 <div class="hourly-scroll" id="hourlyScroll"><div class="hourly-track" id="hourly"></div></div>
 </section>
-<section class="card reveal" id="weekCard" aria-label="7-Tage-Vorhersage">
+<section class="card list reveal" id="weekCard" aria-label="7-Tage-Vorhersage">
 <div class="card-label"><span data-ui="calendar"></span>7 Tage</div>
 <div id="week"></div>
 </section>
 <section class="card reveal" id="chartCard" aria-label="Verlauf">
 <div class="card-label"><span data-ui="chart"></span>Verlauf · 24 Stunden</div>
+<div class="chart-wrap" id="mainChart"><div class="chart-svg"></div><div class="chart-tooltip" hidden></div></div>
+<div class="insight" id="chartInsight"></div>
+<div class="chart-stats" id="chartStats"></div>
 <div class="tabs" role="tablist" aria-label="Graph auswählen">
 <span class="tab-ind" id="tabInd"></span>
 <button class="tab active" data-chart="temp" type="button" role="tab" aria-selected="true"><span data-ui="thermo"></span><span>Temp</span></button>
@@ -830,9 +839,6 @@ body.map-full{overflow:hidden}
 <button class="tab" data-chart="wind" type="button" role="tab" aria-selected="false"><span data-ui="wind"></span><span>Wind</span></button>
 <button class="tab" data-chart="hum" type="button" role="tab" aria-selected="false"><span data-ui="drop"></span><span>Feucht</span></button>
 </div>
-<div class="chart-wrap" id="mainChart"><div class="chart-svg"></div><div class="chart-tooltip" hidden></div></div>
-<div class="insight" id="chartInsight"></div>
-<div class="chart-stats" id="chartStats"></div>
 </section>
 <section class="card reveal" id="statCard" aria-label="Woche in Zahlen">
 <div class="card-label"><span data-ui="calendar"></span>Woche in Zahlen</div>
@@ -917,7 +923,7 @@ body.map-full{overflow:hidden}
 </div>
 </div>
 </div>
-<footer class="foot"><div class="src-box"><div class="rs-h">Quellen</div><div class="rs-g"><span><small>Vorhersage</small><b>Open-Meteo · Wettermodelle</b></span><span><small>Luft und Pollen</small><b>Open-Meteo · CAMS</b></span><span><small>Sonne und Mond</small><b>Eigene Berechnung</b></span><span><small>Ortssuche</small><b>Open-Meteo · BigDataCloud</b></span></div><div class="rs-v" id="foot">–</div></div></footer>
+<footer class="foot"><div class="src-box"><div class="rs-h">Quellen</div><div class="rs-g"><span><small>Vorhersage</small><b>Open-Meteo, Wettermodelle</b></span><span><small>Luft und Pollen</small><b>Open-Meteo, CAMS</b></span><span><small>Sonne und Mond</small><b>Eigene Berechnung</b></span><span><small>Ortssuche</small><b>Open-Meteo, BigDataCloud</b></span></div><div class="rs-v" id="foot">–</div></div></footer>
 </main>
 </div>
 <section id="pageRoute" class="page" hidden aria-label="Route">
@@ -952,7 +958,7 @@ body.map-full{overflow:hidden}
 <button class="chip" data-layer="clouds" type="button"><span data-ui="cloud"></span>Wolken</button>
 </div>
 <div class="map-box loading" id="mapBox"><div id="wmGl" class="wm-gl"></div><div class="map-load"><span class="spinner"></span><span id="mapLoadTxt">Karte wird geladen …</span><button id="mapRetry" type="button" hidden>Erneut versuchen</button></div><button id="wmHome" class="wm-home" type="button" aria-label="Zu meinem Ort" hidden><span data-ui="nav"></span></button><div class="wm-panel" id="wmPanel" hidden><div class="wm-top"><button id="wmPlay" class="wm-play" type="button" aria-label="Abspielen"><span data-ui="play"></span></button><div class="wm-time"><b id="wmTime">Jetzt</b><small id="wmDay">Heute</small></div><div class="wm-leg" id="wmLeg"></div></div><input id="wmSlider" class="wm-slider" type="range" min="0" max="47" step="1" value="0" aria-label="Uhrzeit"></div></div>
-<div class="map-foot"><a id="mapOpen" class="rt-apple" href="https://www.windy.com/" target="_blank" rel="noopener noreferrer"><span data-ui="radar"></span><span>Live-Regenradar öffnen</span><span data-ui="ext"></span></a><div class="src-box"><div class="rs-h">Quellen</div><div class="rs-g"><span><small>Wetterflächen</small><b id="mapSrcWx">Open-Meteo · Vorhersage</b></span><span><small>Grundkarte</small><b id="mapSrc">OpenFreeMap</b></span><span><small>Kartendaten</small><b>© OpenStreetMap</b></span><span><small>Radar</small><b>Windy.com</b></span></div><div class="rs-v" id="mapNote">Wetterflächen sind Modellwerte (Raster ca. 40 km), kein Radar.</div></div></div>
+<div class="map-foot"><a id="mapOpen" class="rt-apple" href="https://www.windy.com/" target="_blank" rel="noopener noreferrer"><span data-ui="radar"></span><span>Live-Regenradar öffnen</span><span data-ui="ext"></span></a><div class="src-box"><div class="rs-h">Quellen</div><div class="rs-g"><span><small>Wetterflächen</small><b id="mapSrcWx">Open-Meteo, Vorhersage</b></span><span><small>Grundkarte</small><b id="mapSrc">OpenFreeMap</b></span><span><small>Kartendaten</small><b>© OpenStreetMap</b></span><span><small>Radar</small><b>Windy.com</b></span></div><div class="rs-v" id="mapNote">Wetterflächen sind Modellwerte (Raster ca. 40 km), kein Radar.</div></div></div>
 </section>
 <section id="pageStats" class="page" hidden aria-label="Statistik">
 <div class="page-head"><h2>Statistik</h2><p id="stSub">Wetter der letzten Tage</p></div>
@@ -972,20 +978,20 @@ body.map-full{overflow:hidden}
 <div id="stBody" hidden>
 <section class="card"><div class="card-label"><span data-ui="calendar"></span><span id="stRangeLbl">Zeitraum</span></div><div class="st-range" id="stRangeTxt"></div><div class="chart-stats st-sum" id="stSum"></div></section>
 <section class="card in"><div class="card-label"><span data-ui="chart"></span>Verlauf</div>
+<div class="chart-wrap" id="stChart"><div class="chart-svg"></div><div class="chart-tooltip" hidden></div></div>
+<div class="insight" id="stInsight"></div>
 <div class="tabs" role="tablist" aria-label="Statistik auswählen" id="stTabs"><span class="tab-ind" id="stTabInd"></span>
 <button class="tab active" data-st="temp" type="button" role="tab" aria-selected="true"><span data-ui="thermo"></span><span>Temp</span></button>
 <button class="tab" data-st="rain" type="button" role="tab" aria-selected="false"><span data-ui="rain"></span><span>Regen</span></button>
 <button class="tab" data-st="sun" type="button" role="tab" aria-selected="false"><span data-ui="sun"></span><span>Sonne</span></button>
 <button class="tab" data-st="wind" type="button" role="tab" aria-selected="false"><span data-ui="wind"></span><span>Wind</span></button>
 </div>
-<div class="chart-wrap" id="stChart"><div class="chart-svg"></div><div class="chart-tooltip" hidden></div></div>
-<div class="insight" id="stInsight"></div>
 </section>
 <section class="card" id="stCmpCard" hidden><div class="card-label"><span data-ui="history"></span>Im Vergleich zum Klima</div><div id="stCmp"></div></section>
 <section class="card" id="stTypeCard"><div class="card-label"><span data-ui="sun"></span>Wetter an den Tagen</div><div id="stTypes"></div></section>
 <section class="card"><div class="card-label"><span data-ui="thermo"></span>Tage gezählt</div><div class="chart-stats wk-grid2" id="stCount"></div></section>
-<section class="card"><div class="card-label"><span data-ui="trophy"></span>Extremwerte</div><div id="stExt"></div></section>
-<div class="src-box"><div class="rs-h">Quellen</div><div class="rs-g"><span><small>Letzte 3 Monate</small><b>Open-Meteo · Wettermodelle</b></span><span><small>Ältere Daten</small><b>Open-Meteo · ERA5-Archiv</b></span><span><small>Klimamittel</small><b>1991–2020 · ERA5</b></span><span><small>Wettertyp</small><b>WMO-Wettercode</b></span></div><div class="rs-v">Modelldaten (Raster ca. 10–25 km) – können von Messstationen abweichen.</div></div>
+<section class="card list"><div class="card-label"><span data-ui="trophy"></span>Extremwerte</div><div id="stExt"></div></section>
+<div class="src-box"><div class="rs-h">Quellen</div><div class="rs-g"><span><small>Letzte 3 Monate</small><b>Open-Meteo, Wettermodelle</b></span><span><small>Ältere Daten</small><b>Open-Meteo, ERA5</b></span><span><small>Klimamittel</small><b>ERA5, 1991–2020</b></span><span><small>Wettertyp</small><b>WMO-Wettercode</b></span></div><div class="rs-v">Modelldaten (Raster ca. 10–25 km) – können von Messstationen abweichen.</div></div>
 </div>
 </section>
 <section id="pageHist" class="page" hidden aria-label="Rekorde">
@@ -996,14 +1002,14 @@ body.map-full{overflow:hidden}
 <section class="card"><div class="card-label"><span data-ui="calendar"></span>Heute im Vergleich</div><div id="histCmp"></div></section>
 <section class="card"><div class="card-label"><span data-ui="trophy"></span><span id="histDayLabel">An diesem Tag</span></div><div class="rec-grid" id="histDay"></div></section>
 <section class="card"><div class="card-label"><span data-ui="chart"></span><span id="histChartLabel">Jedes Jahr an diesem Tag</span></div><div class="hist-chart" id="histChart"></div><div class="hist-pick" id="histPick">Tippe auf ein Jahr</div></section>
-<section class="card"><div class="card-label"><span data-ui="history"></span><span id="histAllLabel">Allzeit-Rekorde</span></div><div id="histAll"></div></section>
-<section class="card" id="climCard"><div class="card-label"><span data-ui="thermo"></span>Klimawandel vor Ort</div><svg class="stripes" id="histStripes" preserveAspectRatio="none" aria-hidden="true" /><div class="stripe-scale" id="stripeScale"></div><div id="histClim"></div></section>
-<div class="src-box"><div class="rs-h">Quellen</div><div class="rs-g"><span><small>Daten</small><b>Open-Meteo · Archiv</b></span><span><small>Modell</small><b>ERA5 · Copernicus</b></span><span><small>Zeitraum</small><b>seit 1940</b></span><span><small>Raster</small><b>ca. 10–25 km</b></span></div><div class="rs-v">Modelldaten – können von Messstationen abweichen.</div></div>
+<section class="card list"><div class="card-label"><span data-ui="history"></span><span id="histAllLabel">Allzeit-Rekorde</span></div><div id="histAll"></div></section>
+<section class="card list" id="climCard"><div class="card-label"><span data-ui="thermo"></span>Klimawandel vor Ort</div><svg class="stripes" id="histStripes" preserveAspectRatio="none" aria-hidden="true" /><div class="stripe-scale" id="stripeScale"></div><div id="histClim"></div></section>
+<div class="src-box"><div class="rs-h">Quellen</div><div class="rs-g"><span><small>Daten</small><b>Open-Meteo, Archiv</b></span><span><small>Modell</small><b>ERA5, Copernicus</b></span><span><small>Zeitraum</small><b>seit 1940</b></span><span><small>Raster</small><b>ca. 10–25 km</b></span></div><div class="rs-v">Modelldaten – können von Messstationen abweichen.</div></div>
 </div>
 </section>
 </div>
 <script>
-const APP_VERSION = '56.1'; /* einzige Stelle für die Versionsnummer */
+const APP_VERSION = '56.3'; /* einzige Stelle für die Versionsnummer */
 const $ = id => document.getElementById(id);
 const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const STORE = 'wetterOrt.v2';
@@ -1852,7 +1858,7 @@ times += `<div class="h-cell h-time">${lbl}</div>`;
 icons += `<div class="h-cell h-ico" style="--i:${Math.min(i,14)}" title="${getInfo(h.codes[i], !h.night[i]).label}">${wxSvg(h.codes[i], !h.night[i])}</div>`;
 const p = Math.round(h.probs[i]), mm = h.precips[i];
 const wet = p>=5 || mm>0 || h.codes[i]>=51;
-rains += `<div class="h-cell h-rain">${wet ? `<span class="hr-p${p<20?' low':''}">${ui('drop')}${p}%</span><span class="hr-mm">${mmTxt(mm)}</span>` : ''}</div>`;
+rains += `<div class="h-cell h-rain">${wet ? `<span class="hr-p${p<20?' low':''}">${ui('drop')}${p}%</span>${mm>0 ? `<span class="hr-mm">${mmTxt(mm)}</span>` : ''}` : ''}</div>`;
 }
 const vals = h.temps, mn = Math.min(...vals), mx = Math.max(...vals), rg = mx-mn, span = Math.max(rg, 6);
 const pts = vals.map((v,i)=>({x:i*COL+COL/2, y:54-(((v-mn)+(span-rg)/2)/span)*24, v}));
@@ -2083,11 +2089,11 @@ const width = Math.max(4, (maxs[i]-mins[i])/span*100).toFixed(1);
 const p = probs[i];
 const sm = sums[i];
 const rain = (p!=null && p>=10) || (sm!=null && sm>=0.1) || d.daily.weather_code[i]>=51
-? `<span class="dr-p">${ui('drop')}${p!=null ? Math.round(p)+'%' : '–'}</span>${sm!=null ? `<span class="dr-mm">${mmTxt(sm)}</span>` : ''}` : '';
+? `<span class="dr-p">${ui('drop')}${p!=null ? Math.round(p)+'%' : '–'}</span>${sm>0 ? `<span class="dr-mm">${mmTxt(sm)}</span>` : ''}` : '';
 const full = date.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
 return `<div class="day${t===openDay ? ' open' : ''}" data-d="${t}" style="--i:${i}">
 <button class="day-head" type="button" aria-expanded="${t===openDay}">
-<span class="d-name">${name}</span>
+<span class="d-name">${name}<small>${+t.slice(8,10)}.${+t.slice(5,7)}.</small></span>
 <span class="d-ico" title="${info.label}">${wxSvg(d.daily.weather_code[i], true)}</span>
 <span class="d-rain">${rain}</span>
 <span class="d-lo">${tStr(mins[i])}°</span>
@@ -2167,12 +2173,15 @@ const wrap = $('mainChart'); if(!wrap) return;
 const box = wrap.querySelector('.chart-svg'), tooltip = wrap.querySelector('.chart-tooltip');
 const W = Math.max(280, wrap.clientWidth||600), wide = W>=520;
 const H = wide?240:210, fs = wide?12:11;
-const L = cfg.pct ? (wide?48:42) : (wide?42:37), R = 10, T = cfg.arrows?34:16, B = 26, cw = W-L-R, ch = H-T-B, n = cfg.times.length;
+const L = cfg.pct ? (wide?48:42) : (wide?42:37), R = 10, T = cfg.arrows?34:cfg.annotate?28:16, B = 26, cw = W-L-R, ch = H-T-B, n = cfg.times.length;
 if(!n) return;
 const all = []; cfg.series.forEach(s=>s.values.forEach(v=>{ if(v!=null && isFinite(v)) all.push(v); }));
 if(!all.length) return;
 const dMin = Math.min(...all), dMax = Math.max(...all), pad = Math.max(1, (dMax-dMin)*0.15);
-const sc = niceScale(dMin-pad, dMax+pad, cfg.minZero ? 0 : cfg.yMin, cfg.yMax);
+/* mit Höchst/Tiefst-Schildern: Skala knapp halten, unten nur Platz für das Schild lassen */
+const vLo = cfg.annotate ? Math.min(dMin-0.3, Math.min(...cfg.series[0].values) - Math.max(4, dMax-dMin)*0.18) : dMin-pad;
+const vHi = cfg.annotate ? dMax+0.3 : dMax+pad;
+const sc = niceScale(vLo, vHi, cfg.minZero ? 0 : cfg.yMin, cfg.yMax);
 const yMin = sc.min, yMax = sc.max;
 const dx = n>1 ? cw/(n-1) : cw;
 const xAt = i => L + (n===1 ? cw/2 : i*dx);
@@ -2393,8 +2402,20 @@ function renderWeekStats(){
   }
   $('weekStats').innerHTML = tiles.map((x,i)=>`<div class="cs" style="--i:${i}"><small>${x[0]}</small><b>${x[1]}</b><span>${x[2]}</span></div>`).join('');
 }
-function renderActiveChart(swap){
+/* Die Knöpfe stehen unter dem Diagramm: Text und Kacheln sind bei allen 4 Reitern gleich hoch, damit die Knöpfe beim Umschalten nicht springen */
+function lockChart(){
+const a = $('chartInsight'), b = $('chartStats'), cur = currentChart, q = quiet;
+let ha = 0, hb = 0;
+a.style.minHeight = b.style.minHeight = '';
+quiet = true;
+try{ ['temp','rain','wind','hum'].forEach(k=>{ currentChart = k; renderActiveChart(false, true); ha = Math.max(ha, a.offsetHeight); hb = Math.max(hb, b.offsetHeight); }); }
+finally{ currentChart = cur; quiet = q; }
+if(ha) a.style.minHeight = (ha+1)+'px'; /* +1: offsetHeight rundet */
+if(hb) b.style.minHeight = (hb+1)+'px';
+}
+function renderActiveChart(swap, probe){
 if(!lastData) return;
+if(!swap && !probe) lockChart();
 const h = hourData();
 if(!h.n) return;
 const {times, temps, feels, codes, precips, hum, winds, gusts, dirs, probs, night, snow, dews} = h;
@@ -2990,7 +3011,7 @@ function wmDraw(full){
   const mkKey = mapLayer + '|' + k;
   if(full || mkKey!==WM.mkKey){
     WM.mkKey = mkKey;
-    WM.mks.forEach(m=>{ m.el.innerHTML = `<div class="wm-pill">${wmMkHtml(mapLayer, m.n, k)}</div>`; });
+    WM.mks.forEach(m=>{ const mh = wmMkHtml(mapLayer, m.n, k); m.el.innerHTML = `<div class="wm-pill${mh.indexOf('<b>')<0 ? ' solo' : ''}">${mh}</div>`; });
     if(WM.me && lastData && place){
       const v = wmProbeVals(+place.lat, +place.lon, k);
       const txt = !v ? '' : mapLayer==='temp' ? `${tStr(v.temp)}°` : mapLayer==='rain' ? (v.rain >= 0.1 ? `${fmtDE(v.rain,1)} mm` : 'trocken') : mapLayer==='clouds' ? `${Math.round(v.clouds)} %` : `${Math.round(v.wind)} km/h`;
@@ -3134,7 +3155,7 @@ const f = $('mapBox').querySelector('iframe'); if(f) f.remove();
 clearTimeout($('mapBox')._t); clearTimeout($('mapBox')._d);
 $('mapBox')._k = ''; mapKey = ''; WM.mode = '';
 $('wmGl').hidden = false;
-$('mapSrc').textContent = 'OpenFreeMap'; $('mapSrcWx').textContent = 'Open-Meteo · Vorhersage'; $('mapNote').textContent = 'Wetterflächen sind Modellwerte (Raster ca. 40 km), kein Radar.';
+$('mapSrc').textContent = 'OpenFreeMap'; $('mapSrcWx').textContent = 'Open-Meteo, Vorhersage'; $('mapNote').textContent = 'Wetterflächen sind Modellwerte (Raster ca. 40 km), kein Radar.';
 }
 if(WM.map){
 try{ WM.map.resize(); }catch(e){}
@@ -3160,7 +3181,7 @@ catch(e){ console.error(e); WM.map = null; WM.ready = false; }
 WM.mode = 'windy';
 $('wmGl').hidden = true;
 $('wmHome').hidden = true;
-$('mapSrc').textContent = 'Windy.com'; $('mapSrcWx').textContent = 'Windy · ECMWF'; $('mapNote').textContent = 'Karte von Windy.com, weil die eigene Karte nicht geladen werden konnte.';
+$('mapSrc').textContent = 'Windy.com'; $('mapSrcWx').textContent = 'Windy, ECMWF'; $('mapNote').textContent = 'Karte von Windy.com, weil die eigene Karte nicht geladen werden konnte.';
 wmState('');
 ensureWindy(true);
 });
@@ -3331,7 +3352,7 @@ tile(1,'thermo','#60a5fa','Kältester', tStr(D.cold.lo)+'°', String(D.cold.y)),
 tile(2,'rain','#38bdf8','Nassester', D.wet.pr>=0.1 ? fmtDE(D.wet.pr,1)+' mm' : '0 mm', D.wet.pr>=0.1 ? String(D.wet.y) : 'immer trocken'),
 tile(3,'snow','#e2e8f0','Schneereichster', D.snow.sn>=0.1 ? fmtDE(D.snow.sn,1)+' cm' : '0 cm', D.snow.sn>=0.1 ? String(D.snow.y) : 'nie Schnee'),
 tile(4,'chart','#a3e635','Durchschnitt', `${tStr(D.avgHi)}° / ${tStr(D.avgLo)}°`, 'Höchst / Tiefst'),
-tile(5,'umbrella','#7dd3fc','Regentage', `${D.rainYears}×`, `in ${D.n} Jahren${D.snowYears ? ' · Schnee\u00a0'+D.snowYears+'×' : ''}`)
+tile(5,'umbrella','#7dd3fc','Regentage', `${D.rainYears}×`, `in ${D.n} Jahren${D.snowYears ? '<br>Schnee '+D.snowYears+'×' : ''}`)
 ].join('');
 const row = (i, ico, col, label, r, fmt) => r ? `<div class="ar" style="--i:${i}"><span class="ar-i" style="color:${col}">${ui(ico)}</span><span class="ar-l">${label}<small>${fmtDate(r.d)}</small></span><b class="ar-v">${fmt(r.v)}</b></div>` : '';
 $('histAll').innerHTML = [
@@ -3408,7 +3429,7 @@ const x = L+i*slot+(slot-bw)/2, y1 = yAt(s[1]), y2 = yAt(s[2]);
 svg += `<rect class="hb" x="${x.toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(2, y2-y1).toFixed(1)}" rx="${(bw/2).toFixed(1)}" fill="${tempColor(s[1])}" style="animation-delay:${Math.min(i*10,900)}ms"/>`;
 });
 const ya = yAt(D.avgHi);
-svg += `<line x1="${L}" y1="${ya.toFixed(1)}" x2="${W-R}" y2="${ya.toFixed(1)}" stroke="#fff" stroke-opacity=".5" stroke-dasharray="4 4"/><text x="${W-R-2}" y="${(ya-5).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="700" fill="rgba(255,255,255,.8)">Ø ${tStr(D.avgHi)}°</text>`;
+svg += `<line x1="${L}" y1="${ya.toFixed(1)}" x2="${W-R}" y2="${ya.toFixed(1)}" stroke="#fff" stroke-opacity=".5" stroke-dasharray="4 4"/><text x="${W-R-2}" y="${(ya-5).toFixed(1)}" text-anchor="end" font-size="11" font-weight="800" fill="#fff" stroke="#10141f" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Ø ${tStr(D.avgHi)}°</text>`;
 S.forEach((s,i)=>{
 const x = L+i*slot+slot/2;
 if(i===0) svg += `<text x="${L}" y="${H-6}" text-anchor="start" font-size="10.5" fill="rgba(255,255,255,.5)">${s[0]}</text>`;
@@ -3622,9 +3643,9 @@ return {C, dur:+t.summary.time, dist:(+t.summary.length)*1000, ann};
 }
 async function fetchRoute(A, B){
 const tries = [
-[()=>routeOsrm('https://routing.openstreetmap.de/routed-car', A, B), 'OSRM · OpenStreetMap'],
-[()=>routeOsrm('https://router.project-osrm.org', A, B), 'OSRM · Project OSRM'],
-[()=>routeValhalla(A, B), 'Valhalla · OpenStreetMap']
+[()=>routeOsrm('https://routing.openstreetmap.de/routed-car', A, B), 'OSRM, OpenStreetMap'],
+[()=>routeOsrm('https://router.project-osrm.org', A, B), 'OSRM, Project OSRM'],
+[()=>routeValhalla(A, B), 'Valhalla, OpenStreetMap']
 ];
 let raw = null, noRoute = 0;
 for(const [f, nm] of tries){
@@ -3658,10 +3679,11 @@ const ts = [];
 for(let t=0; t < dur - iv*0.4; t += iv) ts.push(t);
 ts.push(dur);
 let j2 = 0;
+const dS = cD[n-1] > 0 ? dist/cD[n-1] : 1; /* Kilometer der Punkte auf die echte Streckenlänge bringen */
 const pts = ts.map(t=>{
 while(j2 < n-2 && cT[j2+1] < t) j2++;
 const a = cT[j2], b = cT[j2+1], f = b > a ? Math.max(0, Math.min(1, (t-a)/(b-a))) : 0;
-return {t, lat:C[j2][0] + (C[j2+1][0]-C[j2][0])*f, lon:C[j2][1] + (C[j2+1][1]-C[j2][1])*f, d:cD[j2] + (cD[j2+1]-cD[j2])*f};
+return {t, lat:C[j2][0] + (C[j2+1][0]-C[j2][0])*f, lon:C[j2][1] + (C[j2+1][1]-C[j2][1])*f, d:(cD[j2] + (cD[j2+1]-cD[j2])*f)*dS};
 });
 pts[0].lat = C[0][0]; pts[0].lon = C[0][1]; pts[0].d = 0;
 const L = pts[pts.length-1]; L.lat = C[n-1][0]; L.lon = C[n-1][1]; L.d = dist;
@@ -3861,7 +3883,7 @@ html += `<div class="rt-verdict ${v[0]}">${ui(v[1])}<div>${v[2]}${v[3] ? `<small
 html += `<div class="rt-stats">${stats.map((s,i)=>`<div class="rt-stat" style="--i:${i}"><small>${s[0]}</small><b>${s[1]}</b></div>`).join('')}</div>`;
 if(best){
 const dir = best.h>0 ? `${best.h} Std. später` : `${-best.h} Std. früher`;
-html += `<div class="rt-best">${ui('bulb')}<span>Abfahrt um <b>${hmTxt(best.d)} Uhr</b> (${dir}) wäre ${badRows.length ? 'sicherer' : 'trockener'}.</span><button type="button" data-best="${best.d}">Übernehmen</button></div>`;
+html += `<div class="rt-best">${ui('bulb')}<span><b>Besser ${hmTxt(best.d)} Uhr</b><small>${dir}, ${badRows.length ? 'sicherer' : 'trockener'}</small></span><button type="button" data-best="${best.d}">Übernehmen</button></div>`;
 }
 $('rtSummary').innerHTML = html;
 $('rtTimeline').innerHTML = rows.map(r=>{
@@ -3878,7 +3900,7 @@ const days = (depMs - Date.now())/864e5;
 const sure = days < 2 ? 'Vorhersage sicher' : days < 5 ? 'Vorhersage recht sicher' : 'Vorhersage unsicher';
 const A = R.from, B = R.to;
 const sureCls = days < 2 ? 'hi' : days < 5 ? 'mid' : 'lo';
-$('rtNote').innerHTML = `<div class="rt-chips"><span>${ui('clock')}Ohne Verkehr und Pausen</span><span>${ui('chart')}Wetter alle ${R.iv||15} min</span><span class="${sureCls}">${ui(days < 5 ? 'check' : 'eye')}${sure}</span></div><a class="rt-apple" href="https://maps.apple.com/?saddr=${(+A.lat).toFixed(5)},${(+A.lon).toFixed(5)}&daddr=${(+B.lat).toFixed(5)},${(+B.lon).toFixed(5)}&dirflg=d" target="_blank" rel="noopener noreferrer">${ui('nav')}<span>In Apple Karten öffnen</span>${ui('ext')}</a><div class="rt-src"><div class="rs-h">Quellen</div><div class="rs-g"><span><small>Strecke</small><b>${esc(R.src || 'OpenStreetMap')}</b></span><span><small>Karte</small><b>OpenFreeMap</b></span><span><small>Wetter</small><b>Open-Meteo</b></span><span><small>Orte</small><b>Photon · komoot</b></span></div><div class="rs-v">Kartendaten © OpenStreetMap-Mitwirkende · Version ${APP_VERSION}</div></div>`;
+$('rtNote').innerHTML = `<div class="rt-chips"><span>${ui('clock')}Ohne Verkehr und Pausen</span><span>${ui('chart')}Wetter alle ${R.iv||15} min</span><span class="${sureCls}">${ui(days < 5 ? 'check' : 'eye')}${sure}</span></div><a class="rt-apple" href="https://maps.apple.com/?saddr=${(+A.lat).toFixed(5)},${(+A.lon).toFixed(5)}&daddr=${(+B.lat).toFixed(5)},${(+B.lon).toFixed(5)}&dirflg=d" target="_blank" rel="noopener noreferrer">${ui('nav')}<span>In Apple Karten öffnen</span>${ui('ext')}</a><div class="rt-src"><div class="rs-h">Quellen</div><div class="rs-g"><span><small>Strecke</small><b>${esc(R.src || 'OpenStreetMap')}</b></span><span><small>Karte</small><b>OpenFreeMap</b></span><span><small>Wetter</small><b>Open-Meteo</b></span><span><small>Orte</small><b>Photon, komoot</b></span></div><div class="rs-v">Kartendaten © OpenStreetMap-Mitwirkende · Version ${APP_VERSION}</div></div>`;
 const res = $('rtResult');
 res.hidden = false;
 res.classList.remove('page-in'); void res.offsetWidth; res.classList.add('page-in');
@@ -4006,7 +4028,7 @@ S.needFit = false;
 const P = S.data.P;
 let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
 P.forEach(p=>{ const x = mX(p[1], 0), y = mY(p[0], 0); if(x<x0) x0 = x; if(x>x1) x1 = x; if(y<y0) y0 = y; if(y>y1) y1 = y; });
-const padL = 34, padR = 64, padT = 54, padB = 30;
+const padL = 62, padR = 64, padT = 54, padB = 30;
 const z = Math.log(Math.min((W - padL - padR) / Math.max(x1 - x0, 1e-9), (H - padT - padB) / Math.max(y1 - y0, 1e-9))) / Math.LN2;
 S.z = Math.max(3, Math.min(14, z));
 const k = Math.pow(2, S.z);
@@ -4176,7 +4198,7 @@ function glAttr(map){
 }
 function glPad(){
   const box = $('rtGl'), W = box.clientWidth || 340, H = box.clientHeight || 340;
-  const p = rtFullOn ? {top:96, bottom:150, left:44, right:76} : {top:58, bottom:30, left:34, right:66};
+  const p = rtFullOn ? {top:96, bottom:150, left:62, right:76} : {top:58, bottom:30, left:62, right:66};
   const fx = Math.min(1, (W - 60) / (p.left + p.right)), fy = Math.min(1, (H - 60) / (p.top + p.bottom));
   return {top:Math.round(p.top*fy), bottom:Math.round(p.bottom*fy), left:Math.round(p.left*fx), right:Math.round(p.right*fx)};
 }
@@ -4662,10 +4684,23 @@ function stDayTicks(days){
 }
 function stNice(v){ return [1,2,3,4,5,6,8,10,12,15,20,25,30,40,50,60,80,100,120,150,200,250,300,400,500,600,800,1000,1200,1500,2000,2500,3000,4000,5000].find(x=>x >= v) || Math.ceil(v/1000)*1000; }
 function stSegs(vals, xAt, yAt){ const segs = []; let cur = []; vals.forEach((v,i)=>{ if(v==null){ if(cur.length) segs.push(cur); cur = []; } else cur.push({x:xAt(i), y:yAt(v)}); }); if(cur.length) segs.push(cur); return segs; }
+/* gleitender 7-Tage-Schnitt */
+function stSm(v){ return v.map((x,i)=>{ if(x==null) return null; let t = 0, c = 0; for(let k=Math.max(0,i-3);k<=Math.min(v.length-1,i+3);k++) if(v[k]!=null){ t += v[k]; c++; } return t/c; }); }
 function stPath(segs){ return segs.map(s=>s.length===1 ? `M ${s[0].x.toFixed(1)} ${s[0].y.toFixed(1)} h 0.1` : smoothPath(s)).join(' '); }
-function stDraw(swap){
+/* wie beim Verlauf: Text unter dem Diagramm bei allen 4 Reitern gleich hoch, damit die Knöpfe nicht springen */
+function stLock(){
+  const a = $('stInsight'), cur = ST.tab, q = quiet;
+  let h = 0;
+  a.style.minHeight = '';
+  quiet = true;
+  try{ ['temp','rain','sun','wind'].forEach(k=>{ ST.tab = k; stDraw(false, true); h = Math.max(h, a.offsetHeight); }); }
+  finally{ ST.tab = cur; quiet = q; }
+  if(h) a.style.minHeight = (h+1)+'px';
+}
+function stDraw(swap, probe){
   const V = ST.view, wrap = $('stChart');
   if(!V || !wrap) return;
+  if(!swap && !probe) stLock();
   const box = wrap.querySelector('.chart-svg'), tip = wrap.querySelector('.chart-tooltip');
   tip.hidden = true;
   const W = Math.max(280, wrap.clientWidth || 600), wide = W >= 520, H = wide ? 250 : 220, fs = wide ? 12 : 11;
@@ -4678,6 +4713,8 @@ function stDraw(swap){
   const xAt = i => L + (n===1 ? cw/2 : inX + i*iw/(n-1));
   const clampX = x => Math.max(L + 12, Math.min(W - R - 12, x));
   let defs = '', body = '', grid = '', xl = '', ins = '', leg = '';
+  const dense = n > 45, ln = v => dense ? stSm(v) : v; /* viele Tage: Tagesspanne blass, Linien über 7 Tage geglättet */
+  const denseNote = dense ? '<span class="lg">Linien über 7 Tage geglättet</span>' : '';
   let pick = null, mark = null;
   const hLine = (y, k) => `<line x1="${L}" y1="${y.toFixed(1)}" x2="${W-R}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,${k===0 ? .16 : .07})"${k===0 ? '' : ' stroke-dasharray="2 6"'}/>`;
   const yLbl = (y, txt, col, right) => `<text x="${right ? W-R+6 : L-7}" y="${(y+4).toFixed(1)}" text-anchor="${right ? 'start' : 'end'}" font-size="${fs}" fill="${col || 'rgba(255,255,255,.5)'}">${txt}</text>`;
@@ -4699,18 +4736,20 @@ function stDraw(swap){
       if(j > i){
         const up = [], dn = [];
         for(let k=i;k<=j;k++){ up.push({x:xAt(k), y:yAt(mx[k])}); dn.unshift({x:xAt(k), y:yAt(mn[k])}); }
-        body += `<path d="${smoothPath(up)} ${smoothPath(dn).replace(/^M/, 'L')} Z" fill="url(#stBand)"/>`;
+        body += `<path d="${smoothPath(up)} ${smoothPath(dn).replace(/^M/, 'L')} Z" fill="url(#stBand)"${dense ? ' opacity=".9"' : ''}/>`;
       }
       i = j + 1;
     }
-    if(nm) body += `<path d="${stPath(stSegs(nm, xAt, yAt))}" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 5" stroke-linecap="round"/>`;
-    body += `<path d="${stPath(stSegs(mx, xAt, yAt))}" fill="none" stroke="#fb923c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
-    body += `<path d="${stPath(stSegs(mn, xAt, yAt))}" fill="none" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
-    body += `<path class="draw" d="${stPath(stSegs(me, xAt, yAt))}" fill="none" stroke="#f8fafc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const nmP = nm ? `<path d="${stPath(stSegs(nm, xAt, yAt))}" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 5" stroke-linecap="round"/>` : '';
+    if(!dense) body += nmP;
+    body += `<path d="${stPath(stSegs(ln(mx), xAt, yAt))}" fill="none" stroke="#fb923c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+    body += `<path d="${stPath(stSegs(ln(mn), xAt, yAt))}" fill="none" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+    body += `<path class="draw" d="${stPath(stSegs(ln(me), xAt, yAt))}" fill="none" stroke="#f8fafc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+    if(dense) body += nmP;
     if(n <= 16) days.forEach((d,k)=>{ if(d.mx!=null) body += `<circle cx="${xAt(k).toFixed(1)}" cy="${yAt(d.mx).toFixed(1)}" r="2.6" fill="#fb923c"/>`; if(d.mn!=null) body += `<circle cx="${xAt(k).toFixed(1)}" cy="${yAt(d.mn).toFixed(1)}" r="2.6" fill="#60a5fa"/>`; });
     const ph = fs + 9;
-    if(S.iMx >= 0){ const x = xAt(S.iMx), y = yAt(mx[S.iMx]); body += pillSvg(x, Math.max(ph/2+1, y-15), tStr(mx[S.iMx])+'°', '#fb923c', fs, L, W-R); }
-    if(S.iMn >= 0){ const x = xAt(S.iMn), y = yAt(mn[S.iMn]); body += pillSvg(x, Math.min(T+ch-ph/2, y+15), tStr(mn[S.iMn])+'°', '#60a5fa', fs, L, W-R); }
+    if(S.iMx >= 0){ const x = xAt(S.iMx), y = yAt(mx[S.iMx]); if(n > 16) body += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#fb923c" stroke="#fff" stroke-width="1.2"/>`; body += pillSvg(x, Math.max(ph/2+1, y-15), tStr(mx[S.iMx])+'°', '#fb923c', fs, L, W-R); }
+    if(S.iMn >= 0){ const x = xAt(S.iMn), y = yAt(mn[S.iMn]); if(n > 16) body += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#60a5fa" stroke="#fff" stroke-width="1.2"/>`; body += pillSvg(x, Math.min(T+ch-ph/2, y+15), tStr(mn[S.iMn])+'°', '#60a5fa', fs, L, W-R); }
     const ser = [['#fb923c', mx], ['#60a5fa', mn], ['#f8fafc', me]];
     pick = px => Math.max(0, Math.min(n-1, Math.round(n===1 ? 0 : (px-L-inX)/iw*(n-1))));
     mark = k => ({x:xAt(k), dots:ser.filter(s=>s[1][k]!=null).map(s=>({y:yAt(s[1][k]), c:s[0]})), ty:yAt(mx[k]!=null ? mx[k] : (me[k]!=null ? me[k] : sc.min)),
@@ -4725,10 +4764,11 @@ function stDraw(swap){
     for(let v=sc.min, k=0; v<=sc.max+1e-6 && k<12; v+=sc.step, k++){ const y = yAt(v); grid += hLine(y, k) + yLbl(y, Math.round(v)); }
     grid += `<text x="${L-7}" y="${T-10}" text-anchor="end" font-size="${fs-1}" font-weight="700" fill="rgba(255,255,255,.5)">km/h</text>`;
     defs += `<linearGradient id="stWindF" gradientUnits="userSpaceOnUse" x1="0" y1="${T}" x2="0" y2="${T+ch}"><stop offset="0" stop-color="#38bdf8" stop-opacity=".32"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></linearGradient>`;
-    stSegs(wm, xAt, yAt).forEach(s=>{ if(s.length > 1) body += `<path d="${smoothPath(s)} L ${s[s.length-1].x.toFixed(1)} ${T+ch} L ${s[0].x.toFixed(1)} ${T+ch} Z" fill="url(#stWindF)"/>`; });
-    body += `<path class="draw" d="${stPath(stSegs(wm, xAt, yAt))}" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
-    body += `<path d="${stPath(stSegs(gm, xAt, yAt))}" fill="none" stroke="#f472b6" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round" stroke-linejoin="round"/>`;
-    if(S.iGust >= 0){ const x = xAt(S.iGust), y = yAt(gm[S.iGust]); body += pillSvg(x, Math.max(fs+10, y-15), Math.round(gm[S.iGust])+' km/h', '#f472b6', fs, L, W-R); }
+    if(dense) body += `<path d="${stPath(stSegs(gm, xAt, yAt))}" fill="none" stroke="#f472b6" stroke-width="1" stroke-opacity=".28"/>`;
+    stSegs(ln(wm), xAt, yAt).forEach(s=>{ if(s.length > 1) body += `<path d="${smoothPath(s)} L ${s[s.length-1].x.toFixed(1)} ${T+ch} L ${s[0].x.toFixed(1)} ${T+ch} Z" fill="url(#stWindF)"/>`; });
+    body += `<path class="draw" d="${stPath(stSegs(ln(wm), xAt, yAt))}" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+    body += `<path d="${stPath(stSegs(ln(gm), xAt, yAt))}" fill="none" stroke="#f472b6" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round" stroke-linejoin="round"/>`;
+    if(S.iGust >= 0){ const x = xAt(S.iGust), y = yAt(gm[S.iGust]); if(n > 16) body += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#f472b6" stroke="#fff" stroke-width="1.2"/>`; body += pillSvg(x, Math.max(fs+10, y-15), Math.round(gm[S.iGust])+' km/h', '#f472b6', fs, L, W-R); }
     const ser = [['#38bdf8', wm], ['#f472b6', gm]];
     pick = px => Math.max(0, Math.min(n-1, Math.round(n===1 ? 0 : (px-L-inX)/iw*(n-1))));
     mark = k => ({x:xAt(k), dots:ser.filter(s=>s[1][k]!=null).map(s=>({y:yAt(s[1][k]), c:s[0]})), ty:yAt(gm[k]!=null ? gm[k] : (wm[k]!=null ? wm[k] : 0)),
@@ -4742,7 +4782,7 @@ function stDraw(swap){
     const unit = B[0].k==='d' ? 'pro Tag' : B[0].k==='w' ? 'pro Woche' : 'pro Monat';
     if(B[0].k==='d') stDayTicks(days).forEach(tk=>{ xl += `<text x="${clampX(xC(tk.i)).toFixed(1)}" y="${H-7}" text-anchor="middle" font-size="${fs}" fill="rgba(255,255,255,.5)">${tk.txt}</text>`; });
     else { const every = Math.max(1, Math.ceil(nb/(B[0].k==='w' ? 5 : 6))); B.forEach((b,k)=>{ if(k%every) return; const txt = B[0].k==='w' ? stDM(days[b.i0].d) : stMon(days[b.i0].d); xl += `<text x="${clampX(xC(k)).toFixed(1)}" y="${H-7}" text-anchor="middle" font-size="${fs}" fill="rgba(255,255,255,.5)">${txt}</text>`; }); }
-    if(nb <= 62) B.forEach((b,k)=>{ body += `<rect x="${(xC(k)-bw/2).toFixed(1)}" y="${T}" width="${bw.toFixed(1)}" height="${ch}" rx="${Math.min(bw/2, 6).toFixed(1)}" fill="rgba(255,255,255,.03)"/>`; });
+    if(nb <= 16) B.forEach((b,k)=>{ body += `<rect x="${(xC(k)-bw/2).toFixed(1)}" y="${T}" width="${bw.toFixed(1)}" height="${ch}" rx="${Math.min(bw/2, 6).toFixed(1)}" fill="rgba(255,255,255,.03)"/>`; });
     const delay = k => `animation-delay:${Math.min(600, k*Math.max(6, 300/nb)).toFixed(0)}ms`;
     if(tab==='rain'){
       const tot = B.map(b=>sum(b, 'pr')), liq = B.map(b=>sum(b, 'liq')), snc = B.map(b=>sum(b, 'sn')), hrs = B.map(b=>sum(b, 'ph'));
@@ -4765,8 +4805,8 @@ function stDraw(swap){
       pick = px => Math.max(0, Math.min(nb-1, Math.floor((px-L)/slot)));
       mark = k => ({x:xC(k), col:true, dots:[{y:yC(cum[k]), c:'#c4b5fd'}], ty:Math.min(yA(tot[k]||0), yC(cum[k])),
         html:`<b>${stBLabel(days, B[k])}</b><br>${dot('#7dd3fc')}Niederschlag <b>${mmT(tot[k])}</b>${(snc[k]||0) >= 0.1 ? `<br>${dot('#e2e8f0')}Neuschnee <b>${fmtDE(snc[k], 1)} cm</b>` : ''}${hrs[k]!=null && tot[k] >= 0.05 ? `<br>${dot('#2563eb')}Regenzeit <b>${Math.round(hrs[k])} h</b>` : ''}<br>${dot('#c4b5fd')}Summe bis hier <b>${mmT(cum[k])}</b>`});
-      ins = S.pr!=null && S.pr >= 0.05 ? `Insgesamt <b>${mmT(S.pr)}</b>${S.snow >= 0.1 ? ` · Neuschnee <b>${fmtDE(S.snow, 1)} cm</b>` : ''} · Balken ${unit}` : 'Kein Niederschlag im Zeitraum';
-      leg = `<span><i class="lg-b"></i>Regen</span>${S.snow >= 0.1 ? '<span><i class="lg-sn"></i>Schnee</span>' : ''}<span><i class="lg-x" style="--c:#c4b5fd"></i>Summe</span>`;
+      ins = S.pr!=null && S.pr >= 0.05 ? `Insgesamt <b>${mmT(S.pr)}</b>${S.snow >= 0.1 ? ` · Neuschnee <b>${fmtDE(S.snow, 1)} cm</b>` : ''}` : 'Kein Niederschlag im Zeitraum';
+      leg = `<span><i class="lg-b"></i>Regen ${unit}</span>${S.snow >= 0.1 ? '<span><i class="lg-sn"></i>Schnee</span>' : ''}<span><i class="lg-x" style="--c:#c4b5fd"></i>Summe</span>`;
     } else {
       const sun = B.map(b=>sum(b, 'sun')), dl = B.map(b=>sum(b, 'dl'));
       if(!sun.some(v=>v!=null)){ box.innerHTML = '<div class="st-none">Keine Sonnendaten</div>'; $('stInsight').innerHTML = ''; return; }
@@ -4792,7 +4832,7 @@ function stDraw(swap){
   }
   const hover = `<g class="hover-group" opacity="0"><rect class="hover-col" y="${T}" height="${ch}" rx="8" fill="rgba(255,255,255,.08)" width="0"/><line class="hover-line" y1="${T}" y2="${T+ch}" stroke="rgba(255,255,255,.45)" stroke-dasharray="3 4"/><circle class="hd0" r="4.5" fill="#fff" stroke-width="2.5" opacity="0"/><circle class="hd1" r="4.5" fill="#fff" stroke-width="2.5" opacity="0"/><circle class="hd2" r="4.5" fill="#fff" stroke-width="2.5" opacity="0"/></g>`;
   box.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${defs}</defs>${grid}${xl}${body}${hover}</svg>`;
-  $('stInsight').innerHTML = `${ins}${leg ? `<span class="lg">${leg}</span>` : ''}`;
+  $('stInsight').innerHTML = `${ins}${leg ? `<span class="lg">${leg}</span>` : ''}${tab==='temp' || tab==='wind' ? denseNote : ''}`;
   if(swap){ box.classList.remove('swap'); void box.offsetWidth; box.classList.add('swap'); }
   drawPaths(wrap);
   const svgEl = box.querySelector('svg'), hg = svgEl.querySelector('.hover-group'), hc = svgEl.querySelector('.hover-col'), hl = svgEl.querySelector('.hover-line');
@@ -4872,7 +4912,7 @@ function stRenderCount(){
   if(S.ice) items.push(['Eistage', stTage(S.ice), 'ganztags unter 0°']);
   if(S.summer || (S.avgMx!=null && S.avgMx >= 20)) items.push(['Sommertage', stTage(S.summer), 'ab 25°']);
   if(S.hot) items.push(['Heiße Tage', stTage(S.hot), 'ab 30°']);
-  if(S.tropic) items.push(['Tropennächte', stTage(S.tropic), 'nicht unter 20°']);
+  if(S.tropic) items.push(['Tropennächte', `${S.tropic} ${S.tropic===1 ? 'Nacht' : 'Nächte'}`, 'nicht unter 20°']);
   $('stCount').innerHTML = items.map((x,i)=>`<div class="cs" style="--i:${i}"><small>${x[0]}</small><b>${x[1]}</b><span>${x[2]}</span></div>`).join('');
 }
 function stRenderExt(){
@@ -4883,7 +4923,7 @@ function stRenderExt(){
   if(S.iWet>=0 && days[S.iWet].pr >= 0.1) add('umbrella', '#7dd3fc', 'Nassester Tag', S.iWet, fmtDE(days[S.iWet].pr, days[S.iWet].pr < 10 ? 1 : 0)+' mm');
   if(S.iSun>=0 && days[S.iSun].sun >= 0.1) add('sun', '#fbbf24', 'Sonnigster Tag', S.iSun, fmtDE(days[S.iSun].sun, 1)+' h');
   add('wind', '#f472b6', 'Windigster Tag', S.iGust, S.iGust>=0 ? Math.round(days[S.iGust].gm)+' km/h' : '');
-  if(S.jump && Math.abs(S.jump.v) >= 1) rows.push(['chart', S.jump.v > 0 ? '#fb923c' : '#60a5fa', S.jump.v > 0 ? 'Größter Anstieg' : 'Größter Temperatursturz', `${stDate(days[S.jump.i-1].d)} → ${stDM(days[S.jump.i].d)}`, `${S.jump.v > 0 ? '+' : '\u2212'}${fmtDE(Math.abs(S.jump.v), 1)}°`]);
+  if(S.jump && Math.abs(S.jump.v) >= 1) rows.push(['chart', S.jump.v > 0 ? '#fb923c' : '#60a5fa', S.jump.v > 0 ? 'Größter Anstieg' : 'Größter Temperatursturz', `${stDM(days[S.jump.i-1].d)} → ${stDM(days[S.jump.i].d)}`, `${S.jump.v > 0 ? '+' : '\u2212'}${fmtDE(Math.abs(S.jump.v), 1)}°`]);
   $('stExt').innerHTML = rows.map((r,i)=>`<div class="ar" style="--i:${i}"><span class="ar-i" style="color:${r[1]}">${ui(r[0])}</span><span class="ar-l">${r[2]}<small>${r[3]}</small></span><span class="ar-v">${r[4]}</span></div>`).join('');
 }
 function stRenderAll(swap){
@@ -4907,6 +4947,7 @@ function stSyncUI(){
   const y = stYesterday();
   $('stFrom').min = '1940-01-01'; $('stTo').min = '1940-01-01';
   $('stFrom').max = y; $('stTo').max = y;
+  if(ST.sel==='c'){ if(!$('stFrom').value) $('stFrom').value = ST.from; if(!$('stTo').value) $('stTo').value = ST.to; }
   stTabUI();
 }
 function stMsg(t){ const m = $('stMsg'); m.textContent = t || ''; m.hidden = !t; }
@@ -4915,6 +4956,7 @@ function stShow(key, r, days, p){
   const raw = loadHistRaw(V.pk);
   if(raw){ try{ V.norm = stNormals(raw, days); }catch(e){ V.norm = null; } }
   $('stLoad').hidden = true; $('stErr').hidden = true;
+  $('stChart').classList.remove('quiet');
   const body = $('stBody');
   body.hidden = false;
   body.classList.remove('page-in'); void body.offsetWidth; body.classList.add('page-in');
@@ -4925,7 +4967,7 @@ function stShow(key, r, days, p){
       V.normLoading = false;
       try{ V.norm = stNormals(rw, V.days); }catch(e){ V.norm = null; }
       stRenderSum(); stRenderCmp();
-      if(ST.tab==='temp' && page==='stats') stDraw(false);
+      if(page==='stats'){ $('stChart').classList.toggle('quiet', ST.tab!=='temp'); quiet = ST.tab!=='temp'; try{ stDraw(false); }finally{ quiet = false; } }
     }).catch(e=>{ if(ST.view!==V) return; console.warn('Klimamittel:', e && e.message); V.normLoading = false; stRenderCmp(); });
   }
   stRenderAll(false);
@@ -4997,6 +5039,7 @@ $('stTabs').addEventListener('click', e=>{
   const b = e.target.closest('.tab');
   if(!b || b.dataset.st===ST.tab) return;
   buzz();
+  $('stChart').classList.remove('quiet');
   ST.tab = b.dataset.st;
   stSavePref();
   stTabUI();
